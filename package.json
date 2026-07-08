@@ -1,0 +1,9 @@
+{
+  "name": "ezledview-pro-github-pages",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:manual": "node tools/build-manual-docs.mjs"
+  }
+}
