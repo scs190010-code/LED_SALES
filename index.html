@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>ezledview PRO - 조달 VAT 포함 견적/추천 도구</title>
+<title>ezledview PRO v46 Sales Pro 54DB Stable</title>
 <style>
 :root{--bg:#07111f;--panel:#0f172a;--panel2:#111827;--line:#334155;--text:#e5e7eb;--muted:#94a3b8;--blue:#2563eb;--green:#059669;--yellow:#d97706;--red:#dc2626;--purple:#7c3aed;--cyan:#0891b2}
 *{box-sizing:border-box} body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 0%,#12345a 0,#07111f 42%,#020617 100%);color:var(--text);font-family:Arial,"Malgun Gothic",sans-serif}
@@ -4243,1496 +4243,871 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 })();
 </script>
 
-<!-- ezledview v54 Clean Print/PDF + Layout Stability Patch -->
-<style id="ezv54-clean-print-layout-style">
-#ezv54PrintRoot{
-  display:none;
-}
-.ezv54-screen-print-actions{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-  margin-top:10px;
-}
-.ezv54-screen-print-actions button{
-  flex:1 1 150px;
-}
-@media print{
-  @page{
-    size:A4;
-    margin:10mm;
-  }
-  html,body{
-    width:auto!important;
-    min-height:auto!important;
-    background:white!important;
-    color:#111827!important;
-    -webkit-print-color-adjust:exact;
-    print-color-adjust:exact;
-  }
-  body.ezv54-print-mode > :not(#ezv54PrintRoot){
-    display:none!important;
-  }
-  body.ezv54-print-mode #ezv54PrintRoot{
-    display:block!important;
-  }
-  #ezv54PrintRoot{
-    font-family:Arial,"Malgun Gothic",sans-serif;
-    color:#111827;
-    line-height:1.45;
-    font-size:10.5pt;
-  }
-  #ezv54PrintRoot *{
-    box-sizing:border-box;
-  }
-  .ezv54-print-page{
-    width:100%;
-  }
-  .ezv54-print-header{
-    display:grid;
-    grid-template-columns:1fr auto;
-    gap:12px;
-    align-items:start;
-    border-bottom:3px solid #1e40af;
-    padding-bottom:8px;
-    margin-bottom:10px;
-  }
-  .ezv54-print-title{
-    margin:0;
-    font-size:21pt;
-    line-height:1.16;
-    color:#0f172a;
-    letter-spacing:0;
-  }
-  .ezv54-print-subtitle{
-    margin-top:4px;
-    color:#475569;
-    font-size:9.5pt;
-  }
-  .ezv54-print-badge{
-    display:inline-block;
-    border:1px solid #93c5fd;
-    background:#dbeafe;
-    color:#1e3a8a;
-    border-radius:999px;
-    padding:4px 9px;
-    font-weight:700;
-    font-size:9pt;
-    white-space:nowrap;
-  }
-  .ezv54-print-section{
-    break-inside:avoid;
-    page-break-inside:avoid;
-    margin:9px 0;
-  }
-  .ezv54-print-section h2{
-    margin:0 0 6px;
-    padding:5px 8px;
-    border-left:4px solid #2563eb;
-    background:#eff6ff;
-    color:#0f172a;
-    font-size:12.5pt;
-  }
-  .ezv54-print-kpis{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:6px;
-  }
-  .ezv54-print-kpi{
-    min-height:48px;
-    border:1px solid #cbd5e1;
-    border-radius:6px;
-    padding:7px;
-    background:#f8fafc;
-  }
-  .ezv54-print-kpi span{
-    display:block;
-    color:#64748b;
-    font-size:8.5pt;
-  }
-  .ezv54-print-kpi b{
-    display:block;
-    margin-top:3px;
-    color:#0f172a;
-    font-size:10.5pt;
-  }
-  .ezv54-print-grid{
-    display:grid;
-    grid-template-columns:1.1fr .9fr;
-    gap:8px;
-  }
-  .ezv54-print-table{
-    width:100%;
-    border-collapse:collapse;
-    table-layout:fixed;
-    font-size:9.5pt;
-  }
-  .ezv54-print-table th,
-  .ezv54-print-table td{
-    border:1px solid #cbd5e1;
-    padding:5px 6px;
-    vertical-align:top;
-    word-break:keep-all;
-    overflow-wrap:anywhere;
-  }
-  .ezv54-print-table th{
-    width:96px;
-    background:#f1f5f9;
-    color:#334155;
-    text-align:left;
-    font-weight:700;
-  }
-  .ezv54-print-quote th{
-    width:auto;
-    text-align:center;
-    background:#e2e8f0;
-  }
-  .ezv54-print-quote td:nth-child(4),
-  .ezv54-print-quote td:nth-child(6),
-  .ezv54-print-money{
-    text-align:right;
-    white-space:nowrap;
-  }
-  .ezv54-print-total-row th,
-  .ezv54-print-total-row td{
-    background:#dbeafe;
-    font-weight:800;
-    color:#0f172a;
-  }
-  .ezv54-print-preview{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    min-height:170px;
-    border:1px solid #cbd5e1;
-    border-radius:8px;
-    background:linear-gradient(180deg,#f8fafc,#e2e8f0);
-    padding:10px;
-    position:relative;
-    overflow:hidden;
-  }
-  .ezv54-print-screen{
-    display:grid;
-    gap:1px;
-    border:5px solid #334155;
-    background:#0f172a;
-    box-shadow:0 8px 20px rgba(15,23,42,.16);
-  }
-  .ezv54-print-cab{
-    min-width:4px;
-    min-height:4px;
-    background:#60a5fa;
-    border:1px solid rgba(30,64,175,.45);
-  }
-  .ezv54-print-inch{
-    position:absolute;
-    left:50%;
-    bottom:8px;
-    transform:translateX(-50%);
-    border:1px solid #94a3b8;
-    border-radius:999px;
-    background:white;
-    padding:3px 9px;
-    color:#334155;
-    font-weight:700;
-    font-size:8.5pt;
-  }
-  .ezv54-print-note{
-    border:1px solid #f59e0b;
-    background:#fffbeb;
-    color:#78350f;
-    border-radius:7px;
-    padding:7px 9px;
-    white-space:pre-wrap;
-  }
-  .ezv54-print-footer{
-    margin-top:10px;
-    padding-top:7px;
-    border-top:1px solid #cbd5e1;
-    color:#64748b;
-    font-size:8.5pt;
-  }
-  .ezv54-print-muted{
-    color:#64748b;
-  }
-  .ezv54-print-only-screen{
-    display:none!important;
-  }
-}
-@media screen{
-  body.ezv54-print-mode #ezv54PrintRoot{
-    display:none;
-  }
-}
+
+<!-- ezledview v59 FROM ATTACHED v53 - PRINT/PDF CLEAN ONLY -->
+<style id="ezv59-print-clean-style">
+#ezv59PrintModal{display:none;position:fixed;inset:0;z-index:2147483000;background:rgba(2,6,23,.9);padding:16px;box-sizing:border-box;color:#e5e7eb}#ezv59PrintModal.active{display:flex!important;align-items:center;justify-content:center}.ezv59-box{width:min(1120px,96vw);height:min(900px,94vh);display:flex;flex-direction:column;background:#0f172a;border:1px solid #38bdf8;border-radius:18px;box-shadow:0 30px 90px rgba(0,0,0,.7);overflow:hidden}.ezv59-head{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 15px;background:#020617;border-bottom:1px solid rgba(148,163,184,.22)}.ezv59-head h2{margin:0!important;padding:0!important;border:0!important;color:#7dd3fc!important;font-size:18px!important}.ezv59-body{flex:1 1 auto;min-height:0;overflow:auto;background:#e5e7eb;padding:18px}.ezv59-actions{flex:0 0 auto;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:12px 15px;background:#020617;border-top:1px solid rgba(148,163,184,.22)}#ezv59PrintDoc{width:210mm;max-width:100%;min-height:297mm;margin:0 auto;background:#fff;color:#111827;box-shadow:0 12px 38px rgba(0,0,0,.28);padding:17mm;box-sizing:border-box;font-family:Arial,"Malgun Gothic",sans-serif;font-size:12px;line-height:1.58}#ezv59PrintDoc h1{margin:0 0 8px;color:#0f172a!important;font-size:25px;letter-spacing:-.04em}#ezv59PrintDoc h2{margin:17px 0 8px!important;padding:0 0 5px!important;border:0!important;border-bottom:2px solid #e5e7eb!important;color:#0f172a!important;font-size:16px!important}.ezv59-sub{color:#475569;margin-bottom:14px}.ezv59-table{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:11.5px}.ezv59-table th,.ezv59-table td{border:1px solid #cbd5e1;padding:6px 7px;vertical-align:top}.ezv59-table th{background:#e2e8f0;color:#0f172a;text-align:left;white-space:nowrap}.ezv59-right{text-align:right}.ezv59-price{font-size:18px;font-weight:900;color:#075985}.ezv59-preview{width:100%;min-height:170px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#1e293b,#0f172a);border:1px solid #334155;border-radius:12px;padding:12px;margin:8px 0 10px;position:relative;overflow:hidden;box-sizing:border-box}.ezv59-preview:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(0deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:28px 28px}.ezv59-screen{position:relative;z-index:1;display:grid;gap:1px;background:#020617;border:5px solid #0f172a;border-radius:7px;box-shadow:0 15px 35px rgba(0,0,0,.45);overflow:hidden}.ezv59-cab{min-width:4px;min-height:4px;background:linear-gradient(180deg,#2563eb,#1e3a8a);border:1px solid rgba(191,219,254,.18)}.ezv59-inch{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);z-index:2;border:1px solid rgba(56,189,248,.55);background:rgba(2,6,23,.82);color:#e0f2fe;font-weight:900;border-radius:999px;padding:5px 12px;font-size:12px}.ezv59-note{border:1px solid #cbd5e1;background:#f8fafc;border-radius:10px;padding:9px;color:#334155;margin-top:8px}@media(max-width:820px){#ezv59PrintModal{padding:0}.ezv59-box{width:100vw;height:100vh;border-radius:0;border-left:0;border-right:0}.ezv59-actions{display:grid;grid-template-columns:1fr 1fr}.ezv59-actions button{width:100%;min-width:0}.ezv59-body{padding:8px}#ezv59PrintDoc{width:100%;min-height:auto;padding:12px;font-size:12px}.ezv59-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}.ezv59-table th,.ezv59-table td{min-width:96px}}@media print{body *{visibility:hidden!important}#ezv59PrintModal.active,#ezv59PrintModal.active *{visibility:visible!important}#ezv59PrintModal.active{position:absolute!important;inset:0!important;display:block!important;background:#fff!important;padding:0!important}.ezv59-box{width:100%!important;height:auto!important;display:block!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;overflow:visible!important}.ezv59-head,.ezv59-actions{display:none!important}.ezv59-body{display:block!important;overflow:visible!important;background:#fff!important;padding:0!important}#ezv59PrintDoc{width:auto!important;max-width:none!important;min-height:auto!important;margin:0!important;padding:8mm!important;box-shadow:none!important;color:#000!important;font-size:10.5px!important}#ezv59PrintDoc h1{font-size:21px!important}#ezv59PrintDoc h2{font-size:14px!important;margin-top:12px!important}.ezv59-preview{background:#fff!important;border:1px solid #999!important;min-height:125px!important;page-break-inside:avoid}.ezv59-screen{border:3px solid #999!important;box-shadow:none!important}.ezv59-cab{background:#ddd!important;border:1px solid #aaa!important}.ezv59-inch{background:#fff!important;color:#000!important;border:1px solid #999!important}.ezv59-table th{background:#eee!important}@page{size:A4;margin:10mm}}
 </style>
-
-<script id="ezv54-clean-print-layout-stable">
-(function(){
-'use strict';
-const V54_ID='ezv54-clean-print-layout-stable';
-const nativePrint=window.print ? window.print.bind(window) : null;
-
+<script id="ezv59-print-clean-stable">
+(function(){'use strict';
 function byId(id){return document.getElementById(id)}
-function esc(s){return String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function won(n){return Math.round(Number(n)||0).toLocaleString('ko-KR')+' 원'}
-function text(id,fallback='-'){return (byId(id)?.textContent||fallback).trim()||fallback}
-function value(id,fallback='-'){return (byId(id)?.value||fallback).trim()||fallback}
-function today(){const d=new Date(); return d.toLocaleDateString('ko-KR',{year:'numeric',month:'2-digit',day:'2-digit'})}
-function selectLabel(id){
-  const el=byId(id);
-  if(!el) return '-';
-  const selected=el.options ? el.options[el.selectedIndex] : null;
-  return (selected?.textContent||el.value||'-').trim();
+function nv(v,d){v=Number(v);return Number.isFinite(v)?v:(d||0)}
+function g(name,d){try{return window[name]!==undefined?window[name]:eval(name)}catch(e){return d}}
+var CT=[['TB30',1,610000],['TB50',2,930000],['TB60',4,1060000],['TU20 PRO',6,2240000],['VX1000 PRO',10,3140000],['VX16S',16,5750000],['VX2000 PRO',20,6250000]].map(function(x){return{name:x[0],ports:x[1],price:x[2]}});
+function ctl(ports,pix){return CT.find(function(c){return c.ports>=ports&&c.ports*500000>=pix})||CT[CT.length-1]}
+function model(){try{if(typeof window.m==='function')return window.m()}catch(e){}var DB=g('DB',[]),i=g('currentIndex',0);return (DB&&DB[i])||DB[0]||{}}
+function calc(){
+  try{if(typeof window.ezv53QuoteEngine==='function'){var q=window.ezv53QuoteEngine();if(q&&(q.model||q.m))return norm(q)}}catch(e){}
+  try{if(typeof window.ezv52QuoteEngine==='function'){var q2=window.ezv52QuoteEngine();if(q2&&(q2.model||q2.m))return norm(q2)}}catch(e){}
+  var m=model(),cols=Math.max(1,nv(g('currentCols',1),1)),rows=Math.max(1,nv(g('currentRows',1),1)),cabs=cols*rows,w=cols*nv(m.cabW,0),h=rows*nv(m.cabH,0),resX=cols*nv(m.resX,0),resY=rows*nv(m.resY,0),pix=resX*resY,ports=Math.max(1,Math.ceil(pix/500000)),c=ctl(ports,pix);
+  var panel=cabs*nv(m.price,0),modules=cabs*nv(m.modCnt,1),spareQty=Math.ceil(modules*.03),spareUnit=Math.round(nv(m.price,0)/Math.max(1,nv(m.modCnt,1))),spare=spareQty*spareUnit,maxKw=cabs*nv(m.maxPower,0)/1000,install=Math.round(Math.max(m.env==='옥외용'?2500000:1200000,panel*(m.env==='옥외용'?.18:.12))),structure=Math.round(Math.max(m.env==='옥외용'?3000000:800000,panel*(m.env==='옥외용'?.15:.07))),electric=Math.round(Math.max(m.env==='옥외용'?1200000:600000,maxKw*180000)),margin=Math.round((panel+c.price+spare+install+structure+electric)*(nv(byId('margin')&&byId('margin').value,12)/100));
+  var items=[['LED 디스플레이 패널',m.itemId||'-',`${m.name||'-'} / P${m.pitch||'-'} / ${m.cabW||0}×${m.cabH||0}m`,cabs,'Cab',panel,`${cols}×${rows} 배열`],['영상 컨트롤러','-',`${c.name} / ${c.ports} Port`,1,'식',c.price,`필요 ${ports} Port`],['예비 모듈/유지보수 부품','-',`예비 모듈 3% / ${spareQty}EA`,spareQty,'EA',spare,'A/S 초기 대응'],['설치·시공·시운전','-','설치, 세팅, 색상/밝기 조정, 운영 교육',1,'식',install,'현장 조건별 변동'],['구조물·브라켓·부자재','-',m.env==='옥외용'?'옥외 구조물 기본 산정':'실내 프레임 기본 산정',1,'식',structure,'구조검토 필요'],['전기·통신 공사','-',`전원선/통신선 / 최대 ${maxKw.toFixed(2)}kW`,1,'식',electric,'전원 인입 확인'],['영업관리·품질관리비','-',`관리비`,1,'식',margin,'상담용 산출']].map(function(a,i){return{no:i+1,name:a[0],code:a[1],spec:a[2],qty:a[3],unit:a[4],amount:a[5],note:a[6]}});
+  return norm({model:m,cols:cols,rows:rows,cabs:cabs,w:w,h:h,resX:resX,resY:resY,pixels:pix,ports:ports,controller:c,items:items,total:items.reduce(function(s,it){return s+nv(it.amount,0)},0)});
 }
-function quote(){
-  if(typeof window.ezv53QuoteEngine==='function') return window.ezv53QuoteEngine();
-  if(typeof window.ezv52QuoteEngine==='function') return window.ezv52QuoteEngine();
-  return null;
-}
-function quoteField(q,key,fallback='-'){
-  return q && q[key]!==undefined && q[key]!==null ? q[key] : fallback;
-}
-function screenPreview(q){
-  const cols=Math.max(1,Number(quoteField(q,'cols',1))||1);
-  const rows=Math.max(1,Number(quoteField(q,'rows',1))||1);
-  const w=Number(quoteField(q,'w',0))||0;
-  const h=Number(quoteField(q,'h',0))||0;
-  const ratio=w&&h?w/h:16/9;
-  let sw=270, sh=sw/ratio;
-  if(sh>145){sh=145; sw=sh*ratio}
-  sw=Math.max(90,sw); sh=Math.max(52,sh);
-  const count=Math.min(cols*rows,420);
-  const cabs=Array.from({length:count},()=>'<div class="ezv54-print-cab"></div>').join('');
-  return `<div class="ezv54-print-preview">
-    <div class="ezv54-print-screen" style="width:${sw}px;height:${sh}px;grid-template-columns:repeat(${cols},minmax(4px,1fr));grid-template-rows:repeat(${rows},minmax(4px,1fr));">${cabs}</div>
-    <div class="ezv54-print-inch">전체 ${Number(quoteField(q,'inch',0)).toFixed(1)} inch</div>
-  </div>`;
-}
-function quoteRows(q){
-  const items=Array.isArray(q?.items)?q.items.filter(it=>String(it.name||'').trim()!=='부가세'):[];
-  if(!items.length) return '<tr><td colspan="7">산출 항목이 없습니다.</td></tr>';
-  return items.map(it=>`<tr>
-    <td>${esc(it.no||'')}</td>
-    <td>${esc(it.name||'-')}</td>
-    <td>${esc(it.spec||'-')}</td>
-    <td>${esc(it.qty||'-')}</td>
-    <td>${esc(it.unit||'-')}</td>
-    <td class="ezv54-print-money">${won(it.amount||0)}</td>
-    <td>${esc(it.note||'')}</td>
-  </tr>`).join('');
-}
-function warningText(){
-  const w=text('warnings','최종 계약 전 현장 실사와 구조·전기 검토를 진행합니다.');
-  return w.replace(/\s*\n\s*/g,'\n');
-}
-function buildPrintRoot(){
-  const q=quote();
-  let root=byId('ezv54PrintRoot');
-  if(!root){
-    root=document.createElement('section');
-    root.id='ezv54PrintRoot';
-    document.body.appendChild(root);
-  }
-  const model=q?.model||q?.m||{};
-  const customer=value('customer','고객사');
-  const project=value('project','LED 전광판 구축');
-  const memo=value('memo','');
-  const procurement=q?.procurement?.text||text('rItem','-');
-  const controller=q?.controller?.name ? `${q.controller.name} / 필요 ${q.ports} Port` : text('rController','-');
-  const subtotal=q?.subtotalExVat ?? q?.subtotal ?? 0;
-  const vat=q?.vat ?? 0;
-  const total=q?.totalIncVat ?? q?.total ?? 0;
-  const size=q ? `${Number(q.w||0).toFixed(2)}m × ${Number(q.h||0).toFixed(2)}m` : text('rSize','-');
-  const resolution=q ? `${q.resX||0} × ${q.resY||0}px` : text('rRes','-');
-  const array=q ? `${q.cols||1}열 × ${q.rows||1}행 / ${q.cabs||1}Cab` : `${text('rArray','-')} / ${text('rCount','-')}`;
-  const power=q ? `최대 ${Number(q.maxKw||0).toFixed(2)}kW / 평균 ${Number(q.avgKw||0).toFixed(2)}kW` : text('rPower','-');
-  const weight=q ? `${Number(q.weight||0).toFixed(1)}kg` : text('rWeight','-');
-  root.innerHTML=`<div class="ezv54-print-page">
-    <header class="ezv54-print-header">
-      <div>
-        <h1 class="ezv54-print-title">LED 전광판 제안 및 견적 요약</h1>
-        <div class="ezv54-print-subtitle">상담용 산출서 - 화면, 견적서, 제안문, 세일즈키트 동일 기준</div>
-      </div>
-      <div><span class="ezv54-print-badge">VAT 포함 / ${esc(today())}</span></div>
-    </header>
-
-    <section class="ezv54-print-section">
-      <div class="ezv54-print-kpis">
-        <div class="ezv54-print-kpi"><span>고객/기관</span><b>${esc(customer)}</b></div>
-        <div class="ezv54-print-kpi"><span>사업명</span><b>${esc(project)}</b></div>
-        <div class="ezv54-print-kpi"><span>추천 모델</span><b>${esc(model.name||text('rModel','-'))}</b></div>
-        <div class="ezv54-print-kpi"><span>총액</span><b>${won(total)}</b></div>
-      </div>
-    </section>
-
-    <section class="ezv54-print-section ezv54-print-grid">
-      <div>
-        <h2>핵심 사양</h2>
-        <table class="ezv54-print-table"><tbody>
-          <tr><th>설치환경</th><td>${esc(selectLabel('env'))}</td><th>콘텐츠</th><td>${esc(selectLabel('content'))}</td></tr>
-          <tr><th>시청거리</th><td>${esc(value('distance','-'))}m</td><th>일조조건</th><td>${esc(selectLabel('sun'))}</td></tr>
-          <tr><th>물품/조달</th><td colspan="3">${esc(procurement)}</td></tr>
-          <tr><th>화면크기</th><td>${esc(size)}</td><th>전체 인치</th><td>${q?Number(q.inch||0).toFixed(1)+' inch':esc(text('rInch','-'))}</td></tr>
-          <tr><th>배열</th><td>${esc(array)}</td><th>해상도</th><td>${esc(resolution)}</td></tr>
-          <tr><th>컨트롤러</th><td colspan="3">${esc(controller)}</td></tr>
-          <tr><th>전력</th><td>${esc(power)}</td><th>중량</th><td>${esc(weight)}</td></tr>
-        </tbody></table>
-      </div>
-      <div>
-        <h2>화면 미리보기</h2>
-        ${screenPreview(q)}
-      </div>
-    </section>
-
-    <section class="ezv54-print-section">
-      <h2>견적 구성</h2>
-      <table class="ezv54-print-table ezv54-print-quote">
-        <thead><tr><th style="width:34px">No</th><th style="width:116px">항목</th><th>규격</th><th style="width:48px">수량</th><th style="width:42px">단위</th><th style="width:92px">금액</th><th style="width:86px">비고</th></tr></thead>
-        <tbody>
-          ${quoteRows(q)}
-          <tr><td colspan="5" class="ezv54-print-money"><b>공급가</b></td><td class="ezv54-print-money"><b>${won(subtotal)}</b></td><td></td></tr>
-          <tr><td colspan="5" class="ezv54-print-money"><b>부가세</b></td><td class="ezv54-print-money"><b>${won(vat)}</b></td><td>VAT 10%</td></tr>
-          <tr class="ezv54-print-total-row"><td colspan="5" class="ezv54-print-money">합계 / 부가세 포함</td><td class="ezv54-print-money">${won(total)}</td><td>상담용</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="ezv54-print-section">
-      <h2>실무 확인 사항</h2>
-      <div class="ezv54-print-note">${esc(warningText())}</div>
-    </section>
-
-    ${memo?`<section class="ezv54-print-section"><h2>상담 메모</h2><div class="ezv54-print-note">${esc(memo)}</div></section>`:''}
-
-    <footer class="ezv54-print-footer">
-      본 문서는 상담용 자동 산출서입니다. 최종 계약 전 현장 실사, 구조 검토, 전기 인입, 양중 조건, 설치 일정 확인 후 확정 견적서로 전환합니다.
-    </footer>
-  </div>`;
-  return root;
-}
-function preparePrint(){
-  try{ if(typeof window.calculate==='function') window.calculate(false); }catch(e){}
-  buildPrintRoot();
-  document.body.classList.add('ezv54-print-mode');
-}
-function finishPrint(){
-  document.body.classList.remove('ezv54-print-mode');
-}
-function printClean(){
-  preparePrint();
-  if(nativePrint) nativePrint();
-}
-function addPrintButtons(){
-  const target=byId('screenPreview');
-  if(!target || byId('ezv54PrintActions')) return;
-  const wrap=document.createElement('div');
-  wrap.id='ezv54PrintActions';
-  wrap.className='ezv54-screen-print-actions noPrint';
-  wrap.innerHTML='<button class="yellow" type="button" data-ezv54-action="print-clean">깔끔한 출력/PDF</button><button class="secondary" type="button" data-ezv54-action="preview-clean">출력 내용 갱신</button>';
-  target.insertAdjacentElement('afterend',wrap);
-}
-function stableButtons(){
-  document.querySelectorAll('button').forEach(btn=>{
-    const t=(btn.textContent||'').trim();
-    if(btn.dataset.ezv54Action==='print-clean' || t==='출력/PDF' || t.includes('출력/PDF')){
-      btn.onclick=printClean;
-    }else if(btn.dataset.ezv54Action==='preview-clean'){
-      btn.onclick=function(){buildPrintRoot(); if(typeof toast==='function') toast('출력/PDF 내용이 갱신되었습니다.');};
-    }else if(t==='제안문 복사' && typeof window.ezv53CopyProposal==='function'){
-      btn.onclick=window.ezv53CopyProposal;
-    }else if(t==='문안 복사' && typeof window.ezv53CopySalesKit==='function'){
-      btn.onclick=window.ezv53CopySalesKit;
-    }
-  });
-}
-function patchGlobals(){
-  window.ezv54BuildPrint=buildPrintRoot;
-  window.ezv54PrintClean=printClean;
-  window.print=printClean;
-  const oldCalc=window.calculate;
-  if(typeof oldCalc==='function' && !oldCalc.__ezv54Patched){
-    const wrapped=function(){
-      const r=oldCalc.apply(this,arguments);
-      setTimeout(()=>{buildPrintRoot();stableButtons();},0);
-      return r;
-    };
-    wrapped.__ezv54Patched=true;
-    window.calculate=wrapped;
-  }
-  const oldAuto=window.autoRecommend;
-  if(typeof oldAuto==='function' && !oldAuto.__ezv54Patched){
-    const wrapped=function(){
-      const r=oldAuto.apply(this,arguments);
-      setTimeout(()=>{buildPrintRoot();stableButtons();},0);
-      return r;
-    };
-    wrapped.__ezv54Patched=true;
-    window.autoRecommend=wrapped;
-  }
-}
-function boot(){
-  patchGlobals();
-  addPrintButtons();
-  buildPrintRoot();
-  stableButtons();
-  setTimeout(()=>{addPrintButtons();buildPrintRoot();stableButtons();},400);
-  setTimeout(()=>{addPrintButtons();buildPrintRoot();stableButtons();},1400);
-  window.addEventListener('beforeprint',preparePrint);
-  window.addEventListener('afterprint',finishPrint);
-  console.info(V54_ID,'loaded');
-}
-if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+function norm(q){var m=q.model||q.m||{},cols=nv(q.cols,g('currentCols',1)),rows=nv(q.rows,g('currentRows',1)),w=nv(q.w,cols*nv(m.cabW,0)),h=nv(q.h,rows*nv(m.cabH,0)),resX=nv(q.resX,cols*nv(m.resX,0)),resY=nv(q.resY,rows*nv(m.resY,0)),pix=nv(q.pixels,resX*resY),ports=nv(q.ports,Math.max(1,Math.ceil(pix/500000))),c=q.controller&&q.controller.name?q.controller:ctl(ports,pix),items=(q.items||[]).filter(function(it){return it&&!String(it.name||'').includes('부가세')});var total=nv(q.totalIncVat||q.total,items.reduce(function(s,it){return s+nv(it.amount,0)},0));if(!items.length)items=[{no:1,code:m.itemId||'-',name:'LED 전광판 구축',spec:m.name||'-',qty:1,unit:'식',amount:total,note:'상담용 산출'}];return{model:m,cols:cols,rows:rows,cabs:nv(q.cabs,cols*rows),w:w,h:h,inch:nv(q.inch,Math.sqrt(w*w+h*h)*39.3701),resX:resX,resY:resY,pixels:pix,ports:ports,controller:c,items:items,total:total}}
+function preview(q){var ratio=q.w&&q.h?q.w/q.h:16/9,sw=520,sh=sw/ratio;if(sh>155){sh=155;sw=sh*ratio}sw=Math.max(120,sw);sh=Math.max(65,sh);var blocks='';for(var i=0;i<Math.min(q.cabs||1,800);i++)blocks+='<div class="ezv59-cab"></div>';return `<div class="ezv59-preview"><div class="ezv59-screen" style="width:${sw}px;height:${sh}px;grid-template-columns:repeat(${q.cols||1},minmax(4px,1fr));grid-template-rows:repeat(${q.rows||1},minmax(4px,1fr));">${blocks}</div><div class="ezv59-inch">전체 ${q.inch.toFixed(1)} inch</div></div>`}
+function rows(q){return q.items.map(function(it,i){return `<tr><td>${it.no||i+1}</td><td>${esc(it.code||'-')}</td><td>${esc(it.name||'-')}</td><td>${esc(it.spec||'-')}</td><td class="ezv59-right">${esc((it.qty||1)+' '+(it.unit||''))}</td><td class="ezv59-right">${won(it.amount||0)}</td><td>${esc(it.note||'')}</td></tr>`}).join('')}
+function doc(q){var customer=byId('customer')&&byId('customer').value||'고객사',project=byId('project')&&byId('project').value||'LED 전광판 구축',warn=(byId('warnings')&&byId('warnings').innerText||'최종 계약 전 현장 실사, 구조 검토, 전기 인입 조건 확인 후 금액을 확정합니다.').trim(),memo=(byId('memo')&&byId('memo').value||'').trim();return `<h1>LED 전광판 고객 제안서</h1><div class="ezv59-sub">${esc(customer)} · ${esc(project)} · 금액은 부가세 포함 기준</div><h2>1. 제안 개요</h2><table class="ezv59-table"><tbody><tr><th>추천 모델</th><td>${esc(q.model.name||'-')}</td><th>물품식별번호</th><td>${esc(q.model.itemId||'-')}</td></tr><tr><th>설치환경</th><td>${esc(q.model.env||'-')}</td><th>Pixel Pitch</th><td>P${esc(q.model.pitch||'-')}</td></tr><tr><th>화면 크기</th><td>${q.w.toFixed(2)}m × ${q.h.toFixed(2)}m</td><th>전체 인치</th><td>${q.inch.toFixed(1)} inch</td></tr><tr><th>배열</th><td>${q.cols}열 × ${q.rows}행 / ${q.cabs}Cab</td><th>해상도</th><td>${q.resX} × ${q.resY}px</td></tr><tr><th>컨트롤러</th><td>${esc(q.controller.name||'-')} / 필요 ${q.ports} Port</td><th>제안 금액</th><td><span class="ezv59-price">${won(q.total)}</span><br>부가세 포함</td></tr></tbody></table><h2>2. 설치 화면 미리보기</h2>${preview(q)}<h2>3. 견적 구성</h2><table class="ezv59-table"><thead><tr><th>No</th><th>식별번호</th><th>구분</th><th>규격</th><th>수량</th><th>금액</th><th>비고</th></tr></thead><tbody>${rows(q)}<tr><th colspan="5">합계</th><td class="ezv59-right"><b>${won(q.total)}</b></td><td>부가세 포함</td></tr></tbody></table><h2>4. 확인 사항</h2><div class="ezv59-note">${esc(warn.replace(/\s+/g,' '))}</div>${memo?`<h2>5. 상담 메모</h2><div class="ezv59-note">${esc(memo)}</div>`:''}<div class="ezv59-note">본 제안서는 고객 상담용 산출 자료입니다. 최종 계약 전 현장 실사, 구조물 방식, 전기 인입, 양중/고소작업 조건 확인 후 세부 금액을 확정합니다.</div>`}
+function ensure(){var m=byId('ezv59PrintModal');if(!m){m=document.createElement('div');m.id='ezv59PrintModal';m.innerHTML='<div class="ezv59-box"><div class="ezv59-head"><h2>출력/PDF 미리보기</h2><button class="red" onclick="document.getElementById(\'ezv59PrintModal\').classList.remove(\'active\')">닫기</button></div><div class="ezv59-body"><div id="ezv59PrintDoc"></div></div><div class="ezv59-actions"><button class="yellow" onclick="ezv59Print()">출력/PDF</button><button class="secondary" onclick="ezv59CopyText()">제안문 복사</button><button class="secondary" onclick="document.getElementById(\'ezv59PrintModal\').classList.remove(\'active\')">닫기</button></div></div>';document.body.appendChild(m)}return m}
+function open(){var q=calc(),m=ensure();byId('ezv59PrintDoc').innerHTML=doc(q);m.classList.add('active');setTimeout(function(){var b=m.querySelector('.ezv59-body');if(b)b.scrollTop=0},20)}
+function print(){if(!byId('ezv59PrintModal')||!byId('ezv59PrintModal').classList.contains('active'))open();setTimeout(function(){window.print()},120)}
+function copy(){var q=calc();var text=`LED 전광판 고객 제안서\n\n추천 모델: ${q.model.name||'-'}\n물품식별번호: ${q.model.itemId||'-'}\n화면 크기: ${q.w.toFixed(2)}m × ${q.h.toFixed(2)}m / ${q.inch.toFixed(1)} inch\n배열/해상도: ${q.cols}열 × ${q.rows}행 / ${q.resX} × ${q.resY}px\n컨트롤러: ${q.controller.name||'-'} / 필요 ${q.ports} Port\n제안 금액: ${won(q.total)} / 부가세 포함`;if(navigator.clipboard)navigator.clipboard.writeText(text).then(function(){if(typeof toast==='function')toast('제안문 복사 완료')});else prompt('제안문',text)}
+function sync(){var q=calc();if(byId('rPrice'))byId('rPrice').innerHTML='<b>'+won(q.total)+' <span class="badge">부가세 포함</span></b><br>'+q.items.map(function(it){return '<span class="badge">'+esc(it.name)+' '+won(it.amount)+'</span>'}).join('');if(byId('rController'))byId('rController').textContent=(q.controller.name||'-')+' / 필요 '+q.ports+' Port'}
+function rewire(){document.querySelectorAll('button').forEach(function(b){if(b.closest('#ezv59PrintModal'))return;var t=(b.textContent||'').trim();if(t==='출력/PDF'||t.includes('출력/PDF')||t.includes('고객 제안문')||t.includes('제안서 출력'))b.onclick=open})}
+window.ezv59OpenPrintPreview=open;window.ezv59Print=print;window.ezv59CopyText=copy;window.openProposalModal=open;window.copyProposal=copy;window.ezv53OpenProposal=open;window.ezv52ProposalPrint=open;
+var oldC=window.calculate;if(typeof oldC==='function'&&!oldC.__v59){var nc=function(){var r=oldC.apply(this,arguments);setTimeout(function(){sync();rewire()},0);return r};nc.__v59=true;window.calculate=nc}
+var oldA=window.autoRecommend;if(typeof oldA==='function'&&!oldA.__v59){var na=function(){var r=oldA.apply(this,arguments);setTimeout(function(){sync();rewire()},0);return r};na.__v59=true;window.autoRecommend=na}
+function boot(){setTimeout(function(){sync();rewire()},250);setTimeout(function(){sync();rewire()},1200);console.info('v59 print/pdf clean patch loaded from attached v53')}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 </script>
 
-<!-- ezledview v55 VAT-Included Procurement + Balanced Sales Layout Patch -->
-<style id="ezv55-vat-included-balanced-style">
-:root{
-  --v55-line:rgba(148,163,184,.28);
-  --v55-card:rgba(15,23,42,.96);
-  --v55-soft:rgba(30,64,175,.20);
-  --v55-good:rgba(16,185,129,.20);
+
+<!-- ezledview v60 Proposal UI Print + Header Full Print Stable Patch -->
+<style id="ezv60-proposal-ui-print-style">
+/* v60: 메인 우상단 출력/PDF는 전체 제안서 출력 유지, 고객제안문 UI 안의 출력만 전용 제안문 출력 */
+#proposalModal.ezv60-proposal-ready{
+  z-index:2147482500 !important;
 }
-main{
-  max-width:1460px;
-  padding:16px 18px 30px;
+#proposalModal.ezv60-proposal-ready .modalBox{
+  width:min(1080px,96vw) !important;
+  max-height:94vh !important;
+  background:#0f172a !important;
 }
-.layout{
-  grid-template-columns:minmax(380px,420px) minmax(0,1fr);
-  gap:16px;
-  align-items:start;
+#proposalModal.ezv60-proposal-ready textarea#proposalText{
+  min-height:460px !important;
+  background:#020617 !important;
+  color:#f8fafc !important;
+  line-height:1.65 !important;
+  font-size:14px !important;
 }
-.card{
-  border-radius:12px;
-  border-color:var(--v55-line);
-  box-shadow:0 12px 28px rgba(0,0,0,.22);
-}
-.card h2{
-  letter-spacing:0;
-}
-#panelQuote{
+#ezv60ProposalPrintDoc{
   display:none;
 }
-#panelQuote.active{
-  display:grid;
-  grid-template-columns:minmax(0,1fr);
-  gap:0;
-}
-#screenPreview{
-  min-height:340px;
-  border-radius:12px;
-}
-.table th,.table td{
-  line-height:1.5;
-}
-.v55-vat-note{
-  border:1px solid rgba(16,185,129,.46);
-  background:linear-gradient(180deg,rgba(6,78,59,.28),rgba(6,78,59,.16));
-  color:#d1fae5;
-  border-radius:12px;
-  padding:10px 12px;
-  margin-top:10px;
-  line-height:1.55;
-}
-.v55-vat-note b{
-  color:#86efac;
-}
-.v55-tip-card{
-  border:1px solid var(--v55-line);
-  background:linear-gradient(180deg,rgba(15,23,42,.98),rgba(2,6,23,.92));
-  border-radius:12px;
-  padding:13px;
-}
-.v55-tip-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:10px;
-}
-.v55-tip-card b{
-  display:block;
-  color:#bfdbfe;
-  margin-bottom:6px;
-}
-.v55-tip-card span{
-  display:block;
-  color:#cbd5e1;
+.ezv60-print-page{
+  background:white;
+  color:#111827;
+  font-family:Arial,"Malgun Gothic",sans-serif;
+  line-height:1.58;
   font-size:12px;
-  line-height:1.55;
+  padding:0;
 }
-.v55-tip-tag{
-  display:inline-block;
-  border:1px solid rgba(96,165,250,.38);
-  color:#bfdbfe;
-  background:rgba(30,64,175,.22);
-  border-radius:999px;
-  padding:3px 8px;
-  font-size:11px;
-  margin-bottom:8px;
+.ezv60-print-page h1{
+  margin:0 0 8px;
+  color:#0f172a;
+  font-size:24px;
 }
-.v55-two-col{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
+.ezv60-print-page h2{
+  margin:16px 0 8px;
+  padding:0 0 5px;
+  border-bottom:2px solid #e5e7eb;
+  color:#0f172a;
+  font-size:15px;
 }
-.v55-summary-strip{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:8px;
-  margin-top:10px;
+.ezv60-table{
+  width:100%;
+  border-collapse:collapse;
+  margin:8px 0 12px;
+  font-size:11.5px;
 }
-.v55-summary-pill{
-  border:1px solid rgba(148,163,184,.25);
-  background:rgba(2,6,23,.54);
+.ezv60-table th,.ezv60-table td{
+  border:1px solid #cbd5e1;
+  padding:6px 7px;
+  vertical-align:top;
+}
+.ezv60-table th{
+  background:#e2e8f0;
+  color:#0f172a;
+  text-align:left;
+  white-space:nowrap;
+}
+.ezv60-right{text-align:right}
+.ezv60-price{
+  color:#075985;
+  font-weight:900;
+  font-size:18px;
+}
+.ezv60-sub{
+  color:#475569;
+  margin-bottom:12px;
+}
+.ezv60-note{
+  border:1px solid #cbd5e1;
+  background:#f8fafc;
   border-radius:10px;
   padding:9px;
-  min-height:54px;
+  color:#334155;
+  margin:8px 0;
 }
-.v55-summary-pill span{
-  display:block;
-  color:#94a3b8;
-  font-size:12px;
-}
-.v55-summary-pill b{
-  display:block;
-  color:#f8fafc;
-  margin-top:4px;
-}
-@media(max-width:1080px){
-  .layout,
-  .v55-two-col,
-  .v55-tip-grid,
-  .v55-summary-strip{
-    grid-template-columns:1fr;
-  }
-}
-@media print{
-  body.ezv54-print-mode > :not(#ezv54PrintRoot){
-    display:none!important;
-  }
-  body.ezv54-print-mode #ezv54PrintRoot{
-    display:block!important;
-  }
-  #ezv54PrintRoot{
-    display:block!important;
-    color:#111827;
-    font-family:Arial,"Malgun Gothic",sans-serif;
-    font-size:9.7pt;
-    line-height:1.42;
-  }
-  .ezv55-print-page{
-    width:100%;
-  }
-  .ezv55-print-head{
-    display:grid;
-    grid-template-columns:1fr 190px;
-    gap:12px;
-    align-items:stretch;
-    border-bottom:3px solid #0f172a;
-    padding-bottom:8px;
-    margin-bottom:8px;
-  }
-  .ezv55-print-head h1{
-    margin:0;
-    font-size:20pt;
-    line-height:1.15;
-    color:#0f172a;
-  }
-  .ezv55-print-head p{
-    margin:5px 0 0;
-    color:#475569;
-  }
-  .ezv55-print-total{
-    border:1px solid #93c5fd;
-    background:#eff6ff;
-    border-radius:8px;
-    padding:9px;
-    text-align:right;
-  }
-  .ezv55-print-total span{
-    display:block;
-    color:#475569;
-    font-size:8.5pt;
-  }
-  .ezv55-print-total b{
-    display:block;
-    margin-top:4px;
-    font-size:15pt;
-    color:#1e3a8a;
-  }
-  .ezv55-print-grid{
-    display:grid;
-    grid-template-columns:1.04fr .96fr;
-    gap:8px;
-    align-items:start;
-  }
-  .ezv55-print-section{
-    break-inside:avoid;
-    page-break-inside:avoid;
-    margin:8px 0;
-  }
-  .ezv55-print-section h2{
-    margin:0 0 5px;
-    padding:5px 7px;
-    border-left:4px solid #2563eb;
-    background:#eff6ff;
-    color:#0f172a;
-    font-size:11.5pt;
-  }
-  .ezv55-print-table{
-    width:100%;
-    border-collapse:collapse;
-    table-layout:fixed;
-  }
-  .ezv55-print-table th,
-  .ezv55-print-table td{
-    border:1px solid #cbd5e1;
-    padding:4px 5px;
-    vertical-align:top;
-    word-break:keep-all;
-    overflow-wrap:anywhere;
-  }
-  .ezv55-print-table th{
-    background:#f1f5f9;
-    color:#334155;
-    text-align:left;
-  }
-  .ezv55-print-quote th{
-    text-align:center;
-    background:#e2e8f0;
-  }
-  .ezv55-print-money{
-    text-align:right;
-    white-space:nowrap;
-  }
-  .ezv55-print-total-row td{
-    background:#dbeafe;
-    color:#0f172a;
-    font-weight:800;
-  }
-  .ezv55-print-preview{
-    min-height:162px;
-    border:1px solid #cbd5e1;
-    border-radius:8px;
-    background:#f8fafc;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    position:relative;
-    padding:10px;
-    overflow:hidden;
-  }
-  .ezv55-print-screen{
-    display:grid;
-    gap:1px;
-    background:#0f172a;
-    border:5px solid #334155;
-  }
-  .ezv55-print-cab{
-    min-width:4px;
-    min-height:4px;
-    background:#60a5fa;
-    border:1px solid rgba(30,64,175,.45);
-  }
-  .ezv55-print-pill{
-    display:inline-block;
-    border:1px solid #cbd5e1;
-    background:#f8fafc;
-    color:#334155;
-    border-radius:999px;
-    padding:2px 7px;
-    margin:2px;
-    font-size:8.4pt;
-  }
-  .ezv55-print-note{
-    border:1px solid #f59e0b;
-    background:#fffbeb;
-    color:#78350f;
-    border-radius:7px;
-    padding:6px 8px;
-    white-space:pre-wrap;
-  }
-  .ezv55-print-tips{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:6px;
-  }
-  .ezv55-print-tip{
-    border:1px solid #cbd5e1;
-    border-radius:7px;
-    padding:6px;
-    background:#f8fafc;
-  }
-  .ezv55-print-tip b{
-    display:block;
-    color:#1e3a8a;
-    margin-bottom:3px;
-  }
-  .ezv55-print-footer{
-    margin-top:8px;
-    padding-top:6px;
-    border-top:1px solid #cbd5e1;
-    color:#64748b;
-    font-size:8.3pt;
-  }
-}
-</style>
-
-<script id="ezv55-vat-included-sales-layout-stable">
-(function(){
-'use strict';
-const V55_ID='ezv55-vat-included-sales-layout-stable';
-const nativePrint=window.print ? window.print.bind(window) : null;
-let baseQuoteEngine=null;
-let v55GuardTimer=null;
-
-function byId(id){return document.getElementById(id)}
-function esc(s){return String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
-function won(n){return Math.round(Number(n)||0).toLocaleString('ko-KR')+' 원'}
-function val(id,def=''){return (byId(id)?.value||def).trim()}
-function label(id,def='-'){const el=byId(id); if(!el)return def; return (el.options?.[el.selectedIndex]?.textContent||el.value||def).trim()}
-function text(id,def='-'){return (byId(id)?.textContent||def).trim()||def}
-function dateText(){return new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'2-digit',day:'2-digit'})}
-function rawQuote(){
-  if(!baseQuoteEngine && typeof window.ezv53QuoteEngine==='function') baseQuoteEngine=window.ezv53QuoteEngine;
-  if(baseQuoteEngine) return baseQuoteEngine();
-  if(typeof window.ezv52QuoteEngine==='function') return window.ezv52QuoteEngine();
-  return null;
-}
-function vatIncludedQuote(){
-  const q=rawQuote();
-  if(!q) return null;
-  const items=(Array.isArray(q.items)?q.items:[]).filter(it=>String(it.name||'').trim()!=='부가세')
-    .map((it,i)=>Object.assign({},it,{no:i+1,note:String(it.note||'').split(' / VAT')[0]}));
-  const totalVatIncluded=items.reduce((sum,it)=>sum+(Number(it.amount)||0),0);
-  const vatInside=Math.round(totalVatIncluded/11);
-  const supplyInside=totalVatIncluded-vatInside;
-  return Object.assign({},q,{
-    items,
-    subtotalBeforeMargin:totalVatIncluded,
-    subtotalExVat:supplyInside,
-    supplyInside,
-    vat:vatInside,
-    vatInside,
-    total:totalVatIncluded,
-    totalIncVat:totalVatIncluded,
-    vatIncluded:true,
-    vatPolicy:'조달/상담 단가는 VAT 포함 기준이며 별도 부가세를 추가하지 않습니다.'
-  });
-}
-function itemBadges(q){
-  return q.items.map(it=>`<span class="badge">${esc(it.name)} ${won(it.amount)} VAT 포함</span>`).join('');
-}
-function salesTips(q){
-  const env=label('env');
-  const sun=val('sun');
-  const content=val('content');
-  const hasProc=q?.procurement?.ok;
-  const tips=[
-    {
-      tag:'첫 제안',
-      title:'한 장 요약으로 결정권자 시간을 줄이기',
-      body:'첫 미팅 후에는 모델명, 화면 크기, 총액, 현장 확인사항만 담은 요약서를 바로 전달하세요. 검토 속도가 빨라집니다.'
-    },
-    {
-      tag:'가격 방어',
-      title:'패널 단가보다 설치 완료 총액으로 비교',
-      body:'경쟁 견적은 패널만 낮게 보일 수 있습니다. 컨트롤러, 구조물, 전기, 설치, 예비부품 포함 범위를 먼저 맞추세요.'
-    },
-    {
-      tag:'다음 행동',
-      title:'견적 후 현장 실사 일정을 바로 제안',
-      body:'상담 말미에 “전기 인입과 구조 조건만 확인하면 확정 견적으로 줄일 수 있습니다”라고 다음 약속을 잡으세요.'
-    },
-    {
-      tag:'신뢰',
-      title:'리스크를 먼저 말하면 신뢰가 올라갑니다',
-      body:'전력, 중량, 밝기, 주사율 같은 클레임 포인트를 먼저 짚고 해결 방향을 제시하면 단가보다 안정성을 보게 됩니다.'
-    },
-    {
-      tag:'조달',
-      title:hasProc?'물품식별번호를 구매 편의 포인트로 활용':'조달 후보는 식별번호 확인을 다음 과제로 제시',
-      body:hasProc?'조달 품목은 구매 절차가 단순하다는 점을 강조하고, VAT 포함 금액 기준으로 예산 결재선을 맞추세요.':'식별번호가 확정되면 구매 절차와 비교 검토가 쉬워진다고 안내하고 확인 일정을 잡으세요.'
-    },
-    {
-      tag:'맞춤',
-      title:env==='옥외' || env==='옥외용' || sun==='direct'?'밝기와 방수는 수주 포인트입니다':'콘텐츠 용도에 맞춘 품질 이유를 설명',
-      body:(env==='옥외' || env==='옥외용' || sun==='direct')
-        ? '옥외/직사광선 현장은 밝기, IP, 구조 검토가 핵심입니다. 싸게보다 오래 안정적으로 보이는 기준을 제안하세요.'
-        : (content==='broadcast'||content==='video')
-          ? '영상/행사 용도는 주사율과 컨트롤러 안정성이 중요합니다. 촬영 시 플리커와 운영 편의성을 함께 설명하세요.'
-          : '문자/이미지 중심 현장은 과사양보다 적정 피치와 유지보수 편의성을 강조하면 예산 설득이 쉬워집니다.'
-    }
-  ];
-  return tips;
-}
-function updatePriceDisplays(){
-  const q=vatIncludedQuote();
-  if(!q) return;
-  if(byId('rPrice')){
-    byId('rPrice').innerHTML=`<b>${won(q.totalIncVat)} <span class="v53-pill ok">VAT 포함 / 별도 부가세 없음</span></b><br>${itemBadges(q)}<div class="v55-vat-note"><b>금액 기준</b><br>${esc(q.vatPolicy)} <span class="v53-pill">내부 세액 참고 ${won(q.vatInside)}</span></div>`;
-  }
-  const match=byId('v48MatchBox');
-  if(match){
-    match.className='v53-vat-box';
-    match.innerHTML=`<b>산출 정합 확인</b><br>
-      <span class="v53-pill ok">총 제안금액 ${won(q.totalIncVat)} VAT 포함</span>
-      <span class="v53-pill">내부 공급가 참고 ${won(q.supplyInside)}</span>
-      <span class="v53-pill">내부 세액 참고 ${won(q.vatInside)}</span>
-      <span class="v53-pill">컨트롤러 ${esc(q.controller?.name||'-')}</span><br>
-      조달/상담 단가를 VAT 포함 기준으로 표시하며, 별도 부가세를 추가하지 않습니다.`;
-  }
-}
-function observePriceBox(){
-  const box=byId('rPrice');
-  if(!box || box.__ezv55Observed || typeof MutationObserver==='undefined') return;
-  box.__ezv55Observed=true;
-  const observer=new MutationObserver(function(){
-    const txt=box.textContent||'';
-    if(!txt.includes('별도 부가세 없음')) setTimeout(updatePriceDisplays,0);
-  });
-  observer.observe(box,{childList:true,subtree:true,characterData:true});
-}
-function renderSalesTips(){
-  const panel=byId('panelSales');
-  if(!panel) return;
-  let card=byId('v55SalesTipsCard');
-  if(!card){
-    card=document.createElement('section');
-    card.id='v55SalesTipsCard';
-    card.className='card';
-    panel.prepend(card);
-  }
-  const q=vatIncludedQuote();
-  const tips=salesTips(q);
-  card.innerHTML=`<h2>수주 확률을 높이는 상담 팁</h2>
-    <div class="sub">가격을 낮추기보다 고객의 결재 리스크와 설치 후 클레임을 줄이는 쪽으로 대화를 설계합니다.</div>
-    <div class="v55-tip-grid" style="margin-top:10px">
-      ${tips.map(t=>`<div class="v55-tip-card"><span class="v55-tip-tag">${esc(t.tag)}</span><b>${esc(t.title)}</b><span>${esc(t.body)}</span></div>`).join('')}
-    </div>`;
-}
-function renderQuoteStrip(){
-  const q=vatIncludedQuote();
-  const quotePanel=byId('panelQuote');
-  if(!q || !quotePanel) return;
-  let card=byId('v55QuoteStrip');
-  if(!card){
-    card=document.createElement('section');
-    card.id='v55QuoteStrip';
-    card.className='card';
-    quotePanel.prepend(card);
-  }
-  card.innerHTML=`<h2>조달/VAT 포함 기준</h2>
-    <div class="v55-summary-strip">
-      <div class="v55-summary-pill"><span>총 제안금액</span><b>${won(q.totalIncVat)} VAT 포함</b></div>
-      <div class="v55-summary-pill"><span>구매 포인트</span><b>${esc(q.procurement?.label||'조달/일반 제안')}</b></div>
-      <div class="v55-summary-pill"><span>다음 액션</span><b>현장 실사 일정 확정</b></div>
-    </div>
-    <div class="v55-vat-note"><b>정합 기준</b><br>${esc(q.vatPolicy)} 견적표, 출력/PDF, 세일즈 팁이 같은 금액을 기준으로 표시됩니다.</div>`;
-}
-function quoteRows(q){
-  return q.items.map(it=>`<tr>
-    <td>${esc(it.no||'')}</td>
-    <td>${esc(it.name||'-')}</td>
-    <td>${esc(it.spec||'-')}</td>
-    <td>${esc(it.qty||'-')}</td>
-    <td>${esc(it.unit||'-')}</td>
-    <td class="ezv55-print-money">${won(it.amount||0)}</td>
-    <td>VAT 포함${it.note?' / '+esc(it.note):''}</td>
-  </tr>`).join('');
-}
-function previewHtml(q){
-  const cols=Math.max(1,Number(q.cols)||1), rows=Math.max(1,Number(q.rows)||1);
-  const ratio=q.w&&q.h?q.w/q.h:16/9;
-  let sw=260, sh=sw/ratio;
-  if(sh>140){sh=140; sw=sh*ratio}
-  sw=Math.max(92,sw); sh=Math.max(52,sh);
-  const cabs=Array.from({length:Math.min(cols*rows,420)},()=>'<div class="ezv55-print-cab"></div>').join('');
-  return `<div class="ezv55-print-preview"><div class="ezv55-print-screen" style="width:${sw}px;height:${sh}px;grid-template-columns:repeat(${cols},minmax(4px,1fr));grid-template-rows:repeat(${rows},minmax(4px,1fr));">${cabs}</div></div>`;
-}
-function warningText(){
-  return text('warnings','최종 계약 전 현장 실사와 구조·전기 검토를 진행합니다.').replace(/\s*\n\s*/g,'\n');
-}
-function buildPrintRoot(){
-  const q=vatIncludedQuote();
-  let root=byId('ezv54PrintRoot');
-  if(!root){
-    root=document.createElement('section');
-    root.id='ezv54PrintRoot';
-    document.body.appendChild(root);
-  }
-  if(!q){
-    root.innerHTML='<div class="ezv55-print-page">산출 데이터가 없습니다.</div>';
-    return root;
-  }
-  const customer=val('customer','고객사');
-  const project=val('project','LED 전광판 구축');
-  const memo=val('memo','');
-  const tips=salesTips(q).slice(0,6);
-  root.innerHTML=`<div class="ezv55-print-page">
-    <header class="ezv55-print-head">
-      <div>
-        <h1>LED 전광판 조달 제안 견적 요약</h1>
-        <p>조달/상담 단가는 VAT 포함 기준입니다. 별도 부가세를 추가하지 않습니다.</p>
-        <p><span class="ezv55-print-pill">${esc(dateText())}</span><span class="ezv55-print-pill">${esc(q.procurement?.label||'조달/일반 제안')}</span><span class="ezv55-print-pill">내부 세액 참고 ${won(q.vatInside)}</span></p>
-      </div>
-      <div class="ezv55-print-total"><span>총 제안금액</span><b>${won(q.totalIncVat)}</b><span>VAT 포함</span></div>
-    </header>
-
-    <section class="ezv55-print-section ezv55-print-grid">
-      <div>
-        <h2>상담 핵심 정보</h2>
-        <table class="ezv55-print-table"><tbody>
-          <tr><th style="width:84px">고객/기관</th><td>${esc(customer)}</td><th style="width:76px">사업명</th><td>${esc(project)}</td></tr>
-          <tr><th>추천 모델</th><td colspan="3">${esc(q.model?.name||'-')}</td></tr>
-          <tr><th>조달 정보</th><td colspan="3">${esc(q.procurement?.text||'-')}</td></tr>
-          <tr><th>설치환경</th><td>${esc(label('env'))}</td><th>콘텐츠</th><td>${esc(label('content'))}</td></tr>
-          <tr><th>화면크기</th><td>${Number(q.w||0).toFixed(2)}m × ${Number(q.h||0).toFixed(2)}m</td><th>인치</th><td>${Number(q.inch||0).toFixed(1)} inch</td></tr>
-          <tr><th>배열</th><td>${q.cols}열 × ${q.rows}행 / ${q.cabs}Cab</td><th>해상도</th><td>${q.resX} × ${q.resY}px</td></tr>
-          <tr><th>컨트롤러</th><td colspan="3">${esc(q.controller?.name||'-')} / 필요 ${q.ports} Port</td></tr>
-        </tbody></table>
-      </div>
-      <div>
-        <h2>화면 비율</h2>
-        ${previewHtml(q)}
-        <div class="ezv55-print-note" style="margin-top:6px">${esc(q.vatPolicy)}</div>
-      </div>
-    </section>
-
-    <section class="ezv55-print-section">
-      <h2>견적 구성</h2>
-      <table class="ezv55-print-table ezv55-print-quote">
-        <thead><tr><th style="width:32px">No</th><th style="width:108px">항목</th><th>규격</th><th style="width:44px">수량</th><th style="width:38px">단위</th><th style="width:96px">금액(VAT 포함)</th><th style="width:96px">비고</th></tr></thead>
-        <tbody>
-          ${quoteRows(q)}
-          <tr><td colspan="5" class="ezv55-print-money">내부 공급가 참고</td><td class="ezv55-print-money">${won(q.supplyInside)}</td><td>표시총액에 포함</td></tr>
-          <tr><td colspan="5" class="ezv55-print-money">내부 세액 참고</td><td class="ezv55-print-money">${won(q.vatInside)}</td><td>표시총액에 포함</td></tr>
-          <tr class="ezv55-print-total-row"><td colspan="5" class="ezv55-print-money">총 제안금액 / VAT 포함</td><td class="ezv55-print-money">${won(q.totalIncVat)}</td><td>별도 부가세 없음</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="ezv55-print-section">
-      <h2>수주 확률을 높이는 포인트</h2>
-      <div class="ezv55-print-tips">${tips.map(t=>`<div class="ezv55-print-tip"><b>${esc(t.title)}</b>${esc(t.body)}</div>`).join('')}</div>
-    </section>
-
-    <section class="ezv55-print-section ezv55-print-grid">
-      <div><h2>실무 확인 사항</h2><div class="ezv55-print-note">${esc(warningText())}</div></div>
-      <div><h2>상담 메모</h2><div class="ezv55-print-note">${esc(memo||'고객 예산, 설치 위치, 의사결정자, 현장 실사 일정을 확인하세요.')}</div></div>
-    </section>
-
-    <footer class="ezv55-print-footer">본 문서는 상담용 자동 산출서입니다. 최종 계약 전 현장 실사, 구조 검토, 전기 인입, 양중 조건, 설치 일정 확인 후 확정 견적서로 전환합니다.</footer>
-  </div>`;
-  return root;
-}
-function printClean(){
-  try{ if(typeof window.calculate==='function') window.calculate(false); }catch(e){}
-  buildPrintRoot();
-  document.body.classList.add('ezv54-print-mode');
-  if(nativePrint) nativePrint();
-}
-function exportCsv(){
-  const q=vatIncludedQuote();
-  if(!q) return;
-  const rows=[['No','품명','규격','수량','단위','금액(VAT 포함)','비고']]
-    .concat(q.items.map(it=>[it.no,it.name,it.spec,it.qty,it.unit,it.amount,'VAT 포함']))
-    .concat([['','','','','내부 공급가 참고',q.supplyInside,'표시총액에 포함'],['','','','','내부 세액 참고',q.vatInside,'표시총액에 포함'],['','','','','총 제안금액/VAT 포함',q.totalIncVat,'별도 부가세 없음']]);
-  const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
-  a.download='LED전광판_VAT포함_견적서.csv';
-  a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-}
-function exportXls(){
-  const q=vatIncludedQuote(), customer=val('customer','고객사'), project=val('project','LED 전광판 구축'), date=dateText();
-  if(!q) return;
-  const rows=q.items.map(it=>`<tr><td>${it.no}</td><td>${esc(it.name)}</td><td>${esc(it.spec)}</td><td>${it.qty}</td><td>${esc(it.unit)}</td><td class="right">${it.amount}</td><td>VAT 포함</td></tr>`).join('');
-  const body=`<!doctype html><html><head><meta charset="utf-8"><style>body{font-family:Malgun Gothic,Arial,sans-serif;font-size:11pt}table{border-collapse:collapse;width:100%}th,td{border:1px solid #666;padding:6px}th{background:#ddebf7}.title{font-size:20pt;font-weight:bold;text-align:center}.right{text-align:right}</style></head><body><table>
-    <tr><td colspan="7" class="title">LED 전광판 VAT 포함 견적서</td></tr>
-    <tr><th>고객/기관</th><td colspan="2">${esc(customer)}</td><th>사업명</th><td colspan="3">${esc(project)}</td></tr>
-    <tr><th>발행일</th><td colspan="2">${esc(date)}</td><th>금액기준</th><td colspan="3">조달/상담 단가 VAT 포함, 별도 부가세 없음</td></tr>
-    <tr><th>No</th><th>품명</th><th>규격</th><th>수량</th><th>단위</th><th>금액(VAT 포함)</th><th>비고</th></tr>
-    ${rows}
-    <tr><td colspan="5" class="right"><b>내부 공급가 참고</b></td><td class="right">${q.supplyInside}</td><td>표시총액에 포함</td></tr>
-    <tr><td colspan="5" class="right"><b>내부 세액 참고</b></td><td class="right">${q.vatInside}</td><td>표시총액에 포함</td></tr>
-    <tr><td colspan="5" class="right"><b>총 제안금액 / VAT 포함</b></td><td class="right"><b>${q.totalIncVat}</b></td><td>별도 부가세 없음</td></tr>
-  </table></body></html>`;
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([body],{type:'application/vnd.ms-excel;charset=utf-8'}));
-  a.download=`LED전광판_VAT포함_견적서_${customer.replace(/[\\/:*?"<>|]/g,'_')}.xls`;
-  a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-}
-function stableButtons(){
-  document.querySelectorAll('button').forEach(btn=>{
-    const t=(btn.textContent||'').trim();
-    if(btn.dataset.ezv54Action==='print-clean'||t==='출력/PDF'||t.includes('출력/PDF')) btn.onclick=printClean;
-    if(t.includes('견적서 Excel')) btn.onclick=exportXls;
-    if(t==='CSV'||t.includes('CSV 출력')) btn.onclick=exportCsv;
-  });
-}
-function refresh(){
-  updatePriceDisplays();
-  renderQuoteStrip();
-  renderSalesTips();
-  buildPrintRoot();
-  stableButtons();
-  observePriceBox();
-}
-function startDisplayGuard(){
-  if(v55GuardTimer) clearInterval(v55GuardTimer);
-  let ticks=0;
-  v55GuardTimer=setInterval(function(){
-    refresh();
-    ticks++;
-    if(ticks>=10){
-      clearInterval(v55GuardTimer);
-      v55GuardTimer=null;
-    }
-  },700);
-}
-function patchGlobals(){
-  if(!baseQuoteEngine && typeof window.ezv53QuoteEngine==='function') baseQuoteEngine=window.ezv53QuoteEngine;
-  window.ezv55QuoteEngine=vatIncludedQuote;
-  window.ezv55BuildPrint=buildPrintRoot;
-  window.ezv54BuildPrint=buildPrintRoot;
-  window.ezv55PrintClean=printClean;
-  window.ezv54PrintClean=printClean;
-  window.ezv53ExportXls=exportXls;
-  window.ezv53ExportCsv=exportCsv;
-  window.ezv47ExportQuoteXls=exportXls;
-  window.ezv47ExportQuoteCsv=exportCsv;
-  window.print=printClean;
-  const oldCalc=window.calculate;
-  if(typeof oldCalc==='function' && !oldCalc.__ezv55Patched){
-    const wrapped=function(){const r=oldCalc.apply(this,arguments); setTimeout(refresh,0); return r;};
-    wrapped.__ezv55Patched=true;
-    window.calculate=wrapped;
-  }
-  const oldAuto=window.autoRecommend;
-  if(typeof oldAuto==='function' && !oldAuto.__ezv55Patched){
-    const wrapped=function(){const r=oldAuto.apply(this,arguments); setTimeout(refresh,0); return r;};
-    wrapped.__ezv55Patched=true;
-    window.autoRecommend=wrapped;
-  }
-}
-function boot(){
-  patchGlobals();
-  refresh();
-  setTimeout(refresh,450);
-  setTimeout(refresh,1500);
-  setTimeout(refresh,2600);
-  setTimeout(refresh,3800);
-  startDisplayGuard();
-  window.addEventListener('beforeprint',function(){buildPrintRoot();document.body.classList.add('ezv54-print-mode')});
-  window.addEventListener('afterprint',function(){document.body.classList.remove('ezv54-print-mode')});
-  console.info(V55_ID,'loaded');
-}
-if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
-})();
-</script>
-
-<!-- ezledview v56 Procurement-Only Recommendation + Real XLSX Stable Patch -->
-<style id="ezv56-procurement-recommend-xlsx-style">
-.v56-procure-card{
-  border:1px solid rgba(148,163,184,.28);
-  border-radius:12px;
-  padding:12px;
-  background:linear-gradient(180deg,rgba(15,23,42,.96),rgba(2,6,23,.92));
-}
-.v56-procure-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:10px;
-}
-.v56-procure-card.best{
-  border-color:rgba(16,185,129,.64);
-  box-shadow:0 0 0 1px rgba(16,185,129,.14),0 14px 30px rgba(0,0,0,.22);
-}
-.v56-procure-head{
+.ezv60-preview{
+  width:100%;
+  min-height:165px;
   display:flex;
-  justify-content:space-between;
-  gap:8px;
-  align-items:start;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(180deg,#1e293b,#0f172a);
+  border:1px solid #334155;
+  border-radius:12px;
+  padding:10px;
+  margin:8px 0 10px;
+  position:relative;
+  overflow:hidden;
+  box-sizing:border-box;
 }
-.v56-procure-title{
-  color:#f8fafc;
+.ezv60-preview:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(0deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+.ezv60-screen{
+  position:relative;
+  z-index:1;
+  display:grid;
+  gap:1px;
+  background:#020617;
+  border:5px solid #0f172a;
+  border-radius:7px;
+  overflow:hidden;
+}
+.ezv60-cab{
+  min-width:4px;
+  min-height:4px;
+  background:linear-gradient(180deg,#2563eb,#1e3a8a);
+  border:1px solid rgba(191,219,254,.18);
+}
+.ezv60-inch{
+  position:absolute;
+  left:50%;
+  bottom:9px;
+  transform:translateX(-50%);
+  z-index:2;
+  border:1px solid rgba(56,189,248,.55);
+  background:rgba(2,6,23,.82);
+  color:#e0f2fe;
   font-weight:900;
-  line-height:1.35;
-}
-.v56-procure-score{
-  flex:0 0 auto;
-  border:1px solid rgba(96,165,250,.5);
-  color:#bfdbfe;
-  background:rgba(30,64,175,.24);
   border-radius:999px;
-  padding:4px 8px;
-  font-size:12px;
-  font-weight:900;
-}
-.v56-procure-meta{
-  margin-top:7px;
-  color:#94a3b8;
-  font-size:12px;
-  line-height:1.5;
-}
-.v56-procure-reasons{
-  margin-top:8px;
-}
-.v56-chip{
-  display:inline-block;
-  border:1px solid rgba(148,163,184,.28);
-  background:rgba(2,6,23,.58);
-  color:#cbd5e1;
-  border-radius:999px;
-  padding:3px 8px;
-  margin:2px;
+  padding:4px 10px;
   font-size:11px;
 }
-.v56-chip.good{
-  border-color:rgba(16,185,129,.5);
-  color:#86efac;
-}
-.v56-chip.warn{
-  border-color:rgba(245,158,11,.56);
-  color:#fde68a;
-}
-.v56-procure-actions{
-  margin-top:10px;
-  display:flex;
-  gap:8px;
-}
-.v56-procure-actions button{
-  flex:1;
-}
-.v56-recommend-note{
-  border:1px solid rgba(56,189,248,.38);
-  background:rgba(8,47,73,.22);
-  color:#dbeafe;
-  border-radius:12px;
-  padding:10px;
-  line-height:1.55;
-  margin-top:10px;
-}
-.v56-xlsx-note{
-  border:1px solid rgba(16,185,129,.45);
-  background:rgba(6,78,59,.22);
-  color:#d1fae5;
-  border-radius:12px;
-  padding:10px;
-  line-height:1.55;
-  margin-top:10px;
-}
-@media(max-width:1080px){
-  .v56-procure-grid{
-    grid-template-columns:1fr;
+@media print{
+  body.ezv60-print-proposal-mode *{
+    visibility:hidden !important;
   }
+  body.ezv60-print-proposal-mode #ezv60ProposalPrintDoc,
+  body.ezv60-print-proposal-mode #ezv60ProposalPrintDoc *{
+    visibility:visible !important;
+  }
+  body.ezv60-print-proposal-mode #ezv60ProposalPrintDoc{
+    display:block !important;
+    position:absolute !important;
+    left:0 !important;
+    top:0 !important;
+    width:100% !important;
+    padding:8mm !important;
+    background:white !important;
+    color:black !important;
+    box-sizing:border-box !important;
+  }
+  body.ezv60-print-proposal-mode .ezv60-preview{
+    background:white !important;
+    border:1px solid #999 !important;
+    min-height:125px !important;
+    page-break-inside:avoid;
+  }
+  body.ezv60-print-proposal-mode .ezv60-screen{
+    border:3px solid #999 !important;
+  }
+  body.ezv60-print-proposal-mode .ezv60-cab{
+    background:#ddd !important;
+    border:1px solid #aaa !important;
+  }
+  body.ezv60-print-proposal-mode .ezv60-inch{
+    background:white !important;
+    color:black !important;
+    border:1px solid #999 !important;
+  }
+  body.ezv60-print-proposal-mode .ezv60-table th{
+    background:#eee !important;
+  }
+  @page{size:A4;margin:10mm}
 }
 </style>
 
-<script id="ezv56-procurement-recommend-xlsx-stable">
+<script id="ezv60-proposal-ui-print-stable">
 (function(){
 'use strict';
-const V56_ID='ezv56-procurement-recommend-xlsx-stable';
-const PIXELS_PER_PORT=500000;
+const V60_ID='ezv60-proposal-ui-print-stable';
+
 const CONTROLLERS=[
-  {name:'TB30', ports:2, price:250000, grade:'소형', size:'275 × 139 × 40'},
-  {name:'TB50', ports:2, price:420000, grade:'소형', size:'275 × 139 × 40'},
-  {name:'TB60', ports:4, price:600000, grade:'표준', size:'275 × 139 × 40'},
-  {name:'TU15 PRO', ports:6, price:1600000, grade:'표준', size:'212 × 185 × 51'},
-  {name:'TU20 PRO', ports:6, price:2000000, grade:'표준', size:'212 × 185 × 51'},
-  {name:'VX400 PRO', ports:4, price:1900000, grade:'표준', size:'484 × 303 × 51'},
-  {name:'VX600 PRO', ports:6, price:2400000, grade:'표준', size:'484 × 352 × 51'},
-  {name:'VX1000 PRO', ports:10, price:3500000, grade:'중대형', size:'483 × 373 × 95'},
-  {name:'TU4K PRO', ports:16, price:4500000, grade:'중대형', size:'445 × 382 × 51'},
-  {name:'VX16S', ports:16, price:4800000, grade:'중대형', size:'483 × 373 × 95'},
-  {name:'VX2000 PRO', ports:20, price:6500000, grade:'대형', size:'483 × 409 × 95'}
+  {name:'TB30',ports:1,price:610000,desc:'UTP 1포트'},
+  {name:'TB50',ports:2,price:930000,desc:'UTP 2포트'},
+  {name:'TB60',ports:4,price:1060000,desc:'UTP 4포트'},
+  {name:'TU15 PRO',ports:4,price:1370000,desc:'UTP 4포트'},
+  {name:'TU20 PRO',ports:6,price:2240000,desc:'UTP 6포트'},
+  {name:'VX600 PRO',ports:6,price:2180000,desc:'UTP 6포트'},
+  {name:'VX1000 PRO',ports:10,price:3140000,desc:'UTP 10포트'},
+  {name:'VX16S',ports:16,price:5750000,desc:'UTP 16포트'},
+  {name:'VX2000 PRO',ports:20,price:6250000,desc:'UTP 20포트'}
 ];
-let v56Guard=null;
 
 function byId(id){return document.getElementById(id)}
-function esc(s){return String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]})}
 function won(n){return Math.round(Number(n)||0).toLocaleString('ko-KR')+' 원'}
-function num(id,def=0){const v=Number(byId(id)?.value); return Number.isFinite(v)?v:def}
-function val(id,def=''){return (byId(id)?.value||def).trim()}
-function label(id,def='-'){const el=byId(id); if(!el)return def; return (el.options?.[el.selectedIndex]?.textContent||el.value||def).trim()}
-function db(){try{return Array.isArray(DB)?DB:[]}catch(e){return []}}
-function setIndex(i){try{currentIndex=Math.max(0,Number(i)||0)}catch(e){}}
-function setArray(c,r){try{currentCols=Math.max(1,Math.round(c)||1);currentRows=Math.max(1,Math.round(r)||1)}catch(e){}}
-function isProcurement(m){
-  const item=String(m?.itemId||'').trim();
-  return !!m && item && item!=='-' && Number(m.price)>0;
+function num(v,d){v=Number(v);return Number.isFinite(v)?v:(d||0)}
+function toast(msg){if(typeof window.toast==='function') return window.toast(msg,true); const t=document.createElement('div'); t.className='toast'; t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(),2200)}
+function getVar(name,d){try{return window[name]!==undefined?window[name]:eval(name)}catch(e){return d}}
+function getModel(){
+  try{if(typeof window.m==='function') return window.m()}catch(e){}
+  const DB=getVar('DB',[]), idx=getVar('currentIndex',0);
+  return (DB&&DB[idx])||DB[0]||{};
 }
-function rules(){
-  const env=val('env','실내용'), dist=num('distance',10), content=val('content','text'), sun=val('sun','normal'), budget=val('budget','balanced');
-  const targetBase=content==='broadcast'?dist/3.1:content==='video'?dist/2.8:dist/2.45;
-  const target=Math.max(env==='옥외용'?3.0:1.2,Math.min(10.5,targetBase));
-  const pitch={target,min:Math.max(0.9,target*0.72),max:Math.min(16,target*1.38)};
-  const bright=env==='옥외용'?(sun==='direct'?8000:5000):800;
-  const refresh=(content==='video'||content==='broadcast')?3840:1920;
-  const aspect=num('targetW',4)/Math.max(.1,num('targetH',2.25));
-  return {env,dist,content,sun,budget,pitch,bright,refresh,aspect,targetW:num('targetW',4),targetH:num('targetH',2.25)};
-}
+function getCols(){return Math.max(1,num(getVar('currentCols',1),1))}
+function getRows(){return Math.max(1,num(getVar('currentRows',1),1))}
 function controllerFor(ports,pixels){
-  return CONTROLLERS.find(c=>c.ports>=ports && c.ports*PIXELS_PER_PORT>=pixels)||CONTROLLERS[CONTROLLERS.length-1];
+  return CONTROLLERS.find(c=>c.ports>=ports && c.ports*500000>=pixels) || CONTROLLERS[CONTROLLERS.length-1] || {name:'컨트롤러 별도검토',ports:ports,price:0,desc:'별도 검토'};
 }
-function bestArray(m,r){
-  const cw=Number(m.cabW)||0.5, ch=Number(m.cabH)||0.5, tw=Math.max(.3,r.targetW), th=Math.max(.2,r.targetH);
-  let best={c:1,r:1,w:cw,h:ch,fill:0,ratioScore:0,score:-999};
-  for(let c=1;c<=80;c++){
-    for(let row=1;row<=50;row++){
-      const w=c*cw, h=row*ch;
-      if(w>tw*1.08 || h>th*1.08) continue;
-      const fill=Math.min(1,(w*h)/(tw*th));
-      const ratio=w/h;
-      const ratioScore=Math.max(0,1-Math.abs(Math.log(ratio/(r.aspect||16/9)))/0.55);
-      const widthFit=Math.max(0,1-Math.abs(w-tw)/tw);
-      const heightFit=Math.max(0,1-Math.abs(h-th)/th);
-      const score=fill*120+ratioScore*70+widthFit*45+heightFit*45;
-      if(score>best.score) best={c,r:row,w,h,fill,ratioScore,score};
+function quote(){
+  try{
+    if(typeof window.ezv53QuoteEngine==='function'){
+      const q=window.ezv53QuoteEngine();
+      if(q && (q.model||q.m)) return normalize(q);
     }
-  }
-  return best;
-}
-function quoteFor(m,arr){
-  const cols=arr.c, rows=arr.r, cabs=cols*rows;
-  const w=cols*(Number(m.cabW)||0), h=rows*(Number(m.cabH)||0);
-  const resX=cols*(Number(m.resX)||0), resY=rows*(Number(m.resY)||0), pixels=resX*resY;
-  const ports=Math.max(1,Math.ceil(pixels/PIXELS_PER_PORT));
-  const controller=controllerFor(ports,pixels);
-  const modules=cabs*(Number(m.modCnt)||1), smps=cabs*(Number(m.smpsCnt)||1), rx=cabs*(Number(m.rxCnt)||1);
-  const maxKw=cabs*(Number(m.maxPower)||0)/1000, avgKw=cabs*(Number(m.avgPower)||0)/1000, weight=cabs*(Number(m.weight)||0);
-  const panelAmount=cabs*(Number(m.price)||0);
-  const spareQty=Math.ceil(modules*0.03), spareUnit=Math.round((Number(m.price)||0)/Math.max(1,Number(m.modCnt)||1)), spareAmount=spareQty*spareUnit;
+  }catch(e){}
+  try{
+    if(typeof window.ezv52QuoteEngine==='function'){
+      const q=window.ezv52QuoteEngine();
+      if(q && (q.model||q.m)) return normalize(q);
+    }
+  }catch(e){}
+  try{
+    if(typeof window.ezv49QuoteEngine==='function'){
+      const q=window.ezv49QuoteEngine();
+      if(q && (q.model||q.m)) return normalize(q);
+    }
+  }catch(e){}
+  const m=getModel(), cols=getCols(), rows=getRows(), cabs=cols*rows;
+  const w=cols*num(m.cabW,0), h=rows*num(m.cabH,0);
+  const resX=cols*num(m.resX,0), resY=rows*num(m.resY,0), pixels=resX*resY;
+  const ports=Math.max(1,Math.ceil(pixels/500000)), ctl=controllerFor(ports,pixels);
+  const modules=cabs*num(m.modCnt,1), smps=cabs*num(m.smpsCnt,1), rx=cabs*num(m.rxCnt,1);
+  const maxKw=cabs*num(m.maxPower,0)/1000, avgKw=cabs*num(m.avgPower,0)/1000, weight=cabs*num(m.weight,0);
+  const panelUnit=num(m.price,0), panelAmount=cabs*panelUnit;
+  const spareQty=Math.ceil(modules*0.03), spareUnit=Math.round(panelUnit/Math.max(1,num(m.modCnt,1))), spareAmount=spareQty*spareUnit;
   const install=Math.round(Math.max(m.env==='옥외용'?2500000:1200000,panelAmount*(m.env==='옥외용'?.18:.12)));
   const structure=Math.round(Math.max(m.env==='옥외용'?3000000:800000,panelAmount*(m.env==='옥외용'?.15:.07)));
   const electric=Math.round(Math.max(m.env==='옥외용'?1200000:600000,maxKw*180000));
-  const margin=Math.round((panelAmount+controller.price+spareAmount+install+structure+electric)*(num('margin',12)/100));
+  const marginRate=num(byId('margin')?.value,12)/100;
+  const margin=Math.round((panelAmount+ctl.price+spareAmount+install+structure+electric)*marginRate);
   const items=[
-    {no:1,name:'LED 디스플레이 패널',spec:`${m.name||'-'} / P${m.pitch||'-'} / ${m.cabW||0}×${m.cabH||0}m`,qty:cabs,unit:'Cab',amount:panelAmount,note:`${cols}×${rows} 배열 / VAT 포함`},
-    {no:2,name:'영상 컨트롤러',spec:`${controller.name} / ${controller.ports} Port / ${controller.grade}`,qty:1,unit:'식',amount:controller.price,note:`필요 ${ports} Port / VAT 포함`},
-    {no:3,name:'예비 모듈/유지보수 부품',spec:`예비 모듈 3% / SMPS ${smps}EA / RX ${rx}EA`,qty:spareQty,unit:'EA',amount:spareAmount,note:'VAT 포함'},
-    {no:4,name:'설치·시공·시운전',spec:'화면 설치, 세팅, 운영 교육',qty:1,unit:'식',amount:install,note:'VAT 포함'},
-    {no:5,name:'구조물·브라켓·부자재',spec:m.env==='옥외용'?'옥외 철골/브라켓 기본':'실내 브라켓/프레임 기본',qty:1,unit:'식',amount:structure,note:'VAT 포함'},
-    {no:6,name:'전기·통신 공사',spec:`분전/전원/통신 / 최대 ${maxKw.toFixed(2)}kW`,qty:1,unit:'식',amount:electric,note:'VAT 포함'},
-    {no:7,name:'영업관리·품질관리비',spec:`마진/관리비 ${Math.round(num('margin',12))}%`,qty:1,unit:'식',amount:margin,note:'VAT 포함'}
+    {no:1,code:m.itemId||'-',name:'LED 디스플레이 패널',spec:`${m.name||'-'} / P${m.pitch||'-'} / ${m.cabW||0}×${m.cabH||0}m`,qty:cabs,unit:'Cab',unitPrice:panelUnit,amount:panelAmount,note:`${cols}×${rows} 배열`},
+    {no:2,code:'-',name:'영상 컨트롤러',spec:`${ctl.name} / ${ctl.ports} Port / ${ctl.desc}`,qty:1,unit:'식',unitPrice:ctl.price,amount:ctl.price,note:`필요 ${ports} Port`},
+    {no:3,code:'-',name:'예비 모듈/유지보수 부품',spec:`예비 모듈 3% / SMPS ${smps}EA / RX ${rx}EA`,qty:spareQty,unit:'EA',unitPrice:spareUnit,amount:spareAmount,note:'A/S 초기 대응'},
+    {no:4,code:'-',name:'설치·시공·시운전',spec:'화면 설치, 기본 세팅, 색상/밝기 조정, 운영 교육',qty:1,unit:'식',unitPrice:install,amount:install,note:'현장 조건별 변동'},
+    {no:5,code:'-',name:'구조물·브라켓·부자재',spec:m.env==='옥외용'?'옥외 철골/브라켓/고정자재 기본 산정':'실내 브라켓/프레임/고정자재 기본 산정',qty:1,unit:'식',unitPrice:structure,amount:structure,note:'구조검토 필요'},
+    {no:6,code:'-',name:'전기·통신 공사',spec:`전원선/통신선 / 최대 ${maxKw.toFixed(2)}kW`,qty:1,unit:'식',unitPrice:electric,amount:electric,note:'전원 인입 확인'},
+    {no:7,code:'-',name:'영업관리·품질관리비',spec:`관리비 ${Math.round(marginRate*100)}%`,qty:1,unit:'식',unitPrice:margin,amount:margin,note:'상담용 산출'}
   ];
-  const total=items.reduce((s,it)=>s+(Number(it.amount)||0),0);
-  const vatInside=Math.round(total/11);
-  return {model:m,m,cols,rows,cabs,w,h,inch:Math.sqrt(w*w+h*h)*39.3701,resX,resY,pixels,ports,controller,modules,smps,rx,maxKw,avgKw,weight,items,totalIncVat:total,total,vatInside,supplyInside:total-vatInside};
+  const total=items.reduce((s,it)=>s+num(it.amount,0),0);
+  return normalize({model:m,cols,rows,cabs,w,h,resX,resY,pixels,ports,controller:ctl,items,total,totalIncVat:total,maxKw,avgKw,weight});
 }
-function scoreModel(m,i,r){
-  const arr=bestArray(m,r), q=quoteFor(m,arr), reasons=[];
-  let score=0;
-  if(m.env===r.env){score+=260; reasons.push('설치환경 일치');} else {score-=520; reasons.push('설치환경 불일치');}
-  const pitch=Number(m.pitch)||99, gap=Math.abs(pitch-r.pitch.target);
-  const pitchScore=Math.max(0,220-gap*48);
-  score+=pitchScore;
-  if(pitch>=r.pitch.min && pitch<=r.pitch.max){score+=70; reasons.push('시청거리 Pitch 적합');} else reasons.push('Pitch 보정 검토');
-  const bright=Number(m.brightness)||0;
-  if(bright>=r.bright){score+=120; reasons.push('밝기 충족');} else {score-=Math.min(180,(r.bright-bright)/28); reasons.push('밝기 부족');}
-  const refresh=Number(m.refresh)||0;
-  if(refresh>=r.refresh){score+=95; reasons.push('주사율 충족');} else {score-=110; reasons.push('주사율 옵션 필요');}
-  score+=arr.fill*130+arr.ratioScore*80;
-  if(arr.fill>=.82) reasons.push('설치공간 활용 우수');
-  if(arr.ratioScore>=.78) reasons.push('화면비 안정');
-  if(r.budget==='economy') score+=Math.max(0,150-q.totalIncVat/600000);
-  if(r.budget==='balanced') score+=Math.max(0,90-Math.abs(q.totalIncVat-70000000)/900000);
-  if(r.budget==='premium') score+=(m.type==='COB'||m.type==='GOB'?90:35)+(refresh>=3840?25:0)+(bright>=r.bright*1.2?20:0);
-  if(m.type==='GOB'||m.type==='COB'){score+=25; reasons.push('내구/보호 유리');}
-  if(q.maxKw>5){score-=18; reasons.push('전기 검토 필요');}
-  if(q.weight>250){score-=15; reasons.push('구조 검토 필요');}
-  score+=80; reasons.unshift('조달 식별번호 확인');
-  return {m,i,arr,q,score:Math.round(score),reasons};
-}
-function rankedProcurement(){
-  const r=rules();
-  return db().map((m,i)=>({m,i})).filter(x=>isProcurement(x.m)).map(x=>scoreModel(x.m,x.i,r)).sort((a,b)=>b.score-a.score);
-}
-function pickRecommendation(x,silent=false){
-  if(!x) return;
-  setIndex(x.i);
-  setArray(x.arr.c,x.arr.r);
-  try{
-    if(typeof renderModelSelect==='function') renderModelSelect();
-    if(byId('modelSelect')) byId('modelSelect').value=String(x.i);
-  }catch(e){}
-  try{ if(typeof window.calculate==='function') window.calculate(false); }catch(e){}
-  renderRecommendationPanel();
-  renderProcurementCompare();
-  if(!silent && typeof toast==='function') toast('조달품목 실데이터 기준으로 추천안을 적용했습니다.');
-}
-function autoRecommendV56(){
-  const ranked=rankedProcurement();
-  pickRecommendation(ranked[0],true);
-  updateKpis();
-  return ranked[0]||null;
-}
-function updateKpis(){
-  const r=rules();
-  if(byId('kPitch')) byId('kPitch').textContent=`P${r.pitch.min.toFixed(1)}~P${r.pitch.max.toFixed(1)} / 목표 P${r.pitch.target.toFixed(1)}`;
-  if(byId('kBright')) byId('kBright').textContent=`${r.bright}nit+`;
-  if(byId('kRefresh')) byId('kRefresh').textContent=`${r.refresh}Hz+`;
-  if(byId('kIp')) byId('kIp').textContent=r.env==='옥외용'?'전면 IP65+':'실내형';
-}
-function renderRecommendationPanel(){
-  const panel=byId('panelQuote');
-  if(!panel) return;
-  let card=byId('v56RecommendPanel');
-  if(!card){
-    card=document.createElement('section');
-    card.id='v56RecommendPanel';
-    card.className='card';
-    const after=byId('v55QuoteStrip');
-    if(after) after.insertAdjacentElement('afterend',card); else panel.prepend(card);
+function normalize(q){
+  const m=q.model||q.m||{};
+  const cols=num(q.cols,getCols()), rows=num(q.rows,getRows()), cabs=num(q.cabs,cols*rows);
+  const w=num(q.w,cols*num(m.cabW,0)), h=num(q.h,rows*num(m.cabH,0));
+  const resX=num(q.resX,cols*num(m.resX,0)), resY=num(q.resY,rows*num(m.resY,0));
+  const pixels=num(q.pixels,resX*resY), ports=num(q.ports,Math.max(1,Math.ceil(pixels/500000)));
+  const ctl=q.controller&&q.controller.name?q.controller:controllerFor(ports,pixels);
+  let items=(q.items||[]).filter(Boolean).filter(it=>!String(it.name||'').includes('부가세'));
+  const totalFromItems=items.reduce((s,it)=>s+num(it.amount,0),0);
+  const total=num(q.totalIncVat||q.total,totalFromItems);
+  if(!items.length){
+    items=[{no:1,code:m.itemId||'-',name:'LED 전광판 구축',spec:m.name||'-',qty:1,unit:'식',unitPrice:total,amount:total,note:'상담용 산출'}];
   }
-  const ranked=rankedProcurement().slice(0,3);
-  card.innerHTML=`<h2>실무형 자동추천 TOP 3</h2>
-    <div class="sub">조달 식별번호와 단가가 있는 품목만 대상으로, 시청거리·밝기·주사율·설치공간 활용·예산성향을 함께 점수화했습니다.</div>
-    <div class="v56-procure-grid" style="margin-top:10px">
-      ${ranked.map((x,idx)=>`<div class="v56-procure-card ${idx===0?'best':''}">
-        <div class="v56-procure-head"><div class="v56-procure-title">${idx+1}. ${esc(x.m.name)}</div><div class="v56-procure-score">${x.score}</div></div>
-        <div class="v56-procure-meta">${esc(x.m.brand)} / ${esc(x.m.env)} / ${esc(x.m.type)} / P${x.m.pitch} / ${esc(x.m.itemId)}<br>${x.arr.c}×${x.arr.r} 배열 · ${x.q.w.toFixed(2)}×${x.q.h.toFixed(2)}m · ${won(x.q.totalIncVat)} VAT 포함</div>
-        <div class="v56-procure-reasons">${x.reasons.slice(0,5).map((r,i)=>`<span class="v56-chip ${i<3?'good':'warn'}">${esc(r)}</span>`).join('')}</div>
-        <div class="v56-procure-actions"><button class="secondary" type="button" onclick="ezv56PickProcurement(${x.i})">이 추천안 적용</button></div>
-      </div>`).join('')}
-    </div>
-    <div class="v56-recommend-note"><b>추천 현실화 기준</b><br>같은 환경의 조달품목 안에서 목표 화면 크기에 가장 잘 맞는 캐비닛 배열을 먼저 찾고, 그 배열 기준의 총액·전력·중량·컨트롤러 포트까지 함께 비교합니다.</div>`;
+  return {model:m,cols,rows,cabs,w,h,inch:num(q.inch,Math.sqrt(w*w+h*h)*39.3701),resX,resY,pixels,ports,controller:ctl,items,total,totalIncVat:total,maxKw:num(q.maxKw,0),avgKw:num(q.avgKw,0),weight:num(q.weight,0)};
 }
-function renderProcurementCompare(){
-  const box=byId('compareBox');
-  if(!box) return;
-  const old=byId('v49RealGradeBox');
-  if(old) old.remove();
-  const ranked=rankedProcurement();
-  const unique=[];
-  function add(x,label,desc){if(x && !unique.some(u=>u.x.i===x.i)) unique.push({x,label,desc});}
-  add(ranked[0],'추천안','조건 종합 점수 1위');
-  add([...ranked].sort((a,b)=>a.q.totalIncVat-b.q.totalIncVat)[0],'경제안','VAT 포함 총액 최저권');
-  add([...ranked].sort((a,b)=>((b.m.type==='COB'||b.m.type==='GOB')?1:0)-((a.m.type==='COB'||a.m.type==='GOB')?1:0)||b.score-a.score)[0],'품질안','내구/보호와 품질 우선');
-  const rows=unique.map(({x,label,desc},idx)=>`<div class="v56-procure-card ${idx===0?'best':''}">
-    <div class="v56-procure-head"><div><div class="v56-procure-title">${esc(label)} · ${esc(x.m.name)}</div><div class="v56-procure-meta">${esc(desc)}<br>${esc(x.m.brand)} / ${esc(x.m.env)} / ${esc(x.m.type)} / P${x.m.pitch} / 식별번호 ${esc(x.m.itemId)}</div></div><div class="v56-procure-score">${x.score}</div></div>
-    <div class="v56-procure-meta">화면 ${x.q.w.toFixed(2)}×${x.q.h.toFixed(2)}m / ${x.arr.c}×${x.arr.r} 배열 / ${x.q.resX}×${x.q.resY}px<br>컨트롤러 ${esc(x.q.controller.name)} · 필요 ${x.q.ports} Port / 총액 ${won(x.q.totalIncVat)} VAT 포함</div>
-    <div class="v56-procure-reasons">${x.reasons.slice(0,6).map((r,i)=>`<span class="v56-chip ${i<3?'good':'warn'}">${esc(r)}</span>`).join('')}</div>
-    <div class="v56-procure-actions"><button class="secondary" type="button" onclick="ezv56PickProcurement(${x.i})">선택</button></div>
-  </div>`).join('');
-  box.innerHTML=`<div class="v56-recommend-note"><b>조달품목 전용 등급 비교</b><br>현재 비교는 물품식별번호와 단가가 있는 조달 가능 품목 ${ranked.length}개만 사용합니다. 비조달/단가 미확정 품목은 등급 비교에서 제외됩니다.</div><div class="v56-procure-grid" style="margin-top:10px">${rows}</div>`;
+function preview(q){
+  const ratio=q.w&&q.h?q.w/q.h:16/9;
+  let sw=510, sh=sw/ratio;
+  if(sh>145){sh=145;sw=sh*ratio}
+  sw=Math.max(115,sw); sh=Math.max(62,sh);
+  const count=Math.min(q.cabs||1,800);
+  const blocks=Array.from({length:count},()=>'<div class="ezv60-cab"></div>').join('');
+  return `<div class="ezv60-preview"><div class="ezv60-screen" style="width:${sw}px;height:${sh}px;grid-template-columns:repeat(${q.cols||1},minmax(4px,1fr));grid-template-rows:repeat(${q.rows||1},minmax(4px,1fr));">${blocks}</div><div class="ezv60-inch">전체 ${q.inch.toFixed(1)} inch</div></div>`;
 }
-function currentQuote(){
-  if(typeof window.ezv55QuoteEngine==='function') return window.ezv55QuoteEngine();
-  const ranked=rankedProcurement();
-  return ranked[0]?.q||null;
+function rows(q){
+  return q.items.map(function(it,i){
+    return `<tr><td>${it.no||i+1}</td><td>${esc(it.code||'-')}</td><td>${esc(it.name||'-')}</td><td>${esc(it.spec||'-')}</td><td class="ezv60-right">${esc((it.qty||1)+' '+(it.unit||''))}</td><td class="ezv60-right">${won(it.amount||0)}</td><td>${esc(it.note||'')}</td></tr>`;
+  }).join('');
 }
-function xesc(s){return String(s??'').replace(/[<>&"']/g,ch=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'}[ch]))}
-function colName(n){let s='';while(n>0){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s}
-function sheetXml(rows){
-  const body=rows.map((row,ri)=>`<row r="${ri+1}">${row.map((v,ci)=>{
-    const ref=colName(ci+1)+(ri+1);
-    if(typeof v==='number' && Number.isFinite(v)) return `<c r="${ref}"><v>${v}</v></c>`;
-    return `<c r="${ref}" t="inlineStr"><is><t>${xesc(v)}</t></is></c>`;
-  }).join('')}</row>`).join('');
-  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="18"/><cols><col min="1" max="1" width="8" customWidth="1"/><col min="2" max="2" width="24" customWidth="1"/><col min="3" max="3" width="52" customWidth="1"/><col min="4" max="7" width="16" customWidth="1"/></cols><sheetData>${body}</sheetData></worksheet>`;
+function warningText(){
+  const text=(byId('warnings')?.innerText||'최종 계약 전 현장 실사, 구조 검토, 전기 인입 조건 확인 후 금액을 확정합니다.').trim();
+  return text.replace(/\s+/g,' ');
 }
-const crcTable=(()=>{const t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=(c&1)?(0xedb88320^(c>>>1)):(c>>>1);t[n]=c>>>0}return t})();
-function crc32(bytes){let c=0xffffffff;for(let i=0;i<bytes.length;i++)c=crcTable[(c^bytes[i])&255]^(c>>>8);return (c^0xffffffff)>>>0}
-function u16(a,n){a.push(n&255,(n>>>8)&255)}
-function u32(a,n){a.push(n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255)}
-function bytes(str){return new TextEncoder().encode(str)}
-function concat(chunks){const len=chunks.reduce((s,c)=>s+c.length,0),out=new Uint8Array(len);let o=0;chunks.forEach(c=>{out.set(c,o);o+=c.length});return out}
-function zip(entries){
-  const chunks=[], central=[]; let offset=0;
-  const now=new Date(), dosTime=(now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()/2), dosDate=((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate();
-  entries.forEach(ent=>{
-    const name=bytes(ent.name), data=bytes(ent.data), crc=crc32(data), local=[];
-    u32(local,0x04034b50);u16(local,20);u16(local,0x0800);u16(local,0);u16(local,dosTime);u16(local,dosDate);u32(local,crc);u32(local,data.length);u32(local,data.length);u16(local,name.length);u16(local,0);
-    chunks.push(new Uint8Array(local),name,data);
-    const cd=[];u32(cd,0x02014b50);u16(cd,20);u16(cd,20);u16(cd,0x0800);u16(cd,0);u16(cd,dosTime);u16(cd,dosDate);u32(cd,crc);u32(cd,data.length);u32(cd,data.length);u16(cd,name.length);u16(cd,0);u16(cd,0);u16(cd,0);u16(cd,0);u32(cd,0);u32(cd,offset);
-    central.push(new Uint8Array(cd),name);
-    offset+=local.length+name.length+data.length;
-  });
-  const centralStart=offset, centralBytes=concat(central), end=[];u32(end,0x06054b50);u16(end,0);u16(end,0);u16(end,entries.length);u16(end,entries.length);u32(end,centralBytes.length);u32(end,centralStart);u16(end,0);
-  return concat([...chunks,centralBytes,new Uint8Array(end)]);
+function proposalText(q){
+  const customer=byId('customer')?.value||'고객사';
+  const project=byId('project')?.value||'LED 전광판 구축';
+  return `${customer} 귀중
+
+${project} 건에 대해 현장 조건 기준으로 검토한 추천안입니다.
+
+추천 모델은 ${q.model.name||'-'}이며, 예상 화면 크기는 ${q.w.toFixed(2)}m × ${q.h.toFixed(2)}m, 대각선 기준 ${q.inch.toFixed(1)} inch입니다.
+총 해상도는 ${q.resX} × ${q.resY}px, 캐비닛 구성은 ${q.cols}열 × ${q.rows}행입니다.
+
+권장 컨트롤러는 ${q.controller.name||'-'}이며, 현재 산출 기준 필요 포트는 ${q.ports} Port입니다.
+상담용 제안 금액은 ${won(q.total)}이며 부가세 포함 기준입니다.
+
+본 제안은 단순 패널 가격 비교가 아니라 LED 패널, 제어 시스템, 구조물, 전기/통신 공사, 설치, 시운전, 유지보수 조건을 함께 고려한 상담용 산출입니다.
+
+${warningText()}
+
+최종 금액은 현장 실사, 구조물 방식, 전기 인입, 양중/고소작업 조건 확인 후 확정하는 것이 안전합니다.`;
 }
-function workbookBytes(rows){
-  const entries=[
-    {name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'},
-    {name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
-    {name:'xl/workbook.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="VAT포함견적" sheetId="1" r:id="rId1"/></sheets></workbook>'},
-    {name:'xl/_rels/workbook.xml.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
-    {name:'xl/styles.xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="1"><font><sz val="11"/><name val="Malgun Gothic"/></font></fonts><fills count="1"><fill><patternFill patternType="none"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="1"><xf fontId="0" fillId="0" borderId="0" xfId="0"/></cellXfs></styleSheet>'},
-    {name:'xl/worksheets/sheet1.xml',data:sheetXml(rows)}
-  ];
-  return zip(entries);
+function docHtml(q){
+  const customer=byId('customer')?.value||'고객사';
+  const project=byId('project')?.value||'LED 전광판 구축';
+  const memo=byId('memo')?.value||'';
+  return `<div class="ezv60-print-page">
+    <h1>LED 전광판 고객 제안서</h1>
+    <div class="ezv60-sub">${esc(customer)} · ${esc(project)} · 상담용 제안 / 금액은 부가세 포함 기준</div>
+
+    <h2>1. 제안 개요</h2>
+    <table class="ezv60-table"><tbody>
+      <tr><th>추천 모델</th><td>${esc(q.model.name||'-')}</td><th>물품식별번호</th><td>${esc(q.model.itemId||'-')}</td></tr>
+      <tr><th>설치환경</th><td>${esc(q.model.env||'-')}</td><th>Pixel Pitch</th><td>P${esc(q.model.pitch||'-')}</td></tr>
+      <tr><th>화면 크기</th><td>${q.w.toFixed(2)}m × ${q.h.toFixed(2)}m</td><th>전체 인치</th><td>${q.inch.toFixed(1)} inch</td></tr>
+      <tr><th>배열</th><td>${q.cols}열 × ${q.rows}행 / ${q.cabs}Cab</td><th>해상도</th><td>${q.resX} × ${q.resY}px</td></tr>
+      <tr><th>컨트롤러</th><td>${esc(q.controller.name||'-')} / 필요 ${q.ports} Port</td><th>제안 금액</th><td><span class="ezv60-price">${won(q.total)}</span><br>부가세 포함</td></tr>
+    </tbody></table>
+
+    <h2>2. 설치 화면 미리보기</h2>
+    ${preview(q)}
+
+    <h2>3. 견적 구성</h2>
+    <table class="ezv60-table"><thead><tr><th>No</th><th>식별번호</th><th>구분</th><th>규격</th><th>수량</th><th>금액</th><th>비고</th></tr></thead><tbody>
+      ${rows(q)}
+      <tr><th colspan="5">합계</th><td class="ezv60-right"><b>${won(q.total)}</b></td><td>부가세 포함</td></tr>
+    </tbody></table>
+
+    <h2>4. 확인 사항</h2>
+    <div class="ezv60-note">${esc(warningText())}</div>
+    ${memo?`<h2>5. 상담 메모</h2><div class="ezv60-note">${esc(memo)}</div>`:''}
+    <div class="ezv60-note">본 제안서는 고객 상담용 산출 자료입니다. 최종 계약 전 현장 실사, 구조물 방식, 전기 인입, 양중/고소작업 조건 확인 후 세부 금액을 확정합니다.</div>
+  </div>`;
 }
-function xlsxRows(){
-  const q=currentQuote(), customer=val('customer','고객사'), project=val('project','LED 전광판 구축');
-  const rows=[['LED 전광판 VAT 포함 견적서'],['고객/기관',customer,'사업명',project],['금액 기준','조달/상담 단가 VAT 포함, 별도 부가세 없음'],['추천 모델',q?.model?.name||'-','조달 정보',q?.procurement?.text||q?.model?.itemId||'-'],[],['No','품명','규격','수량','단위','금액(VAT 포함)','비고']];
-  (q?.items||[]).forEach(it=>rows.push([it.no,it.name,it.spec,it.qty,it.unit,Number(it.amount)||0,it.note||'VAT 포함']));
-  rows.push([],['내부 공급가 참고','','','','',q?.supplyInside||0,'표시총액에 포함'],['내부 세액 참고','','','','',q?.vatInside||0,'표시총액에 포함'],['총 제안금액 / VAT 포함','','','','',q?.totalIncVat||q?.total||0,'별도 부가세 없음']);
-  rows.push([],['조달품목 추천 기준','환경, 시청거리, 밝기, 주사율, 공간 활용, 예산성향, 전력/중량 리스크를 종합 점수화']);
-  rankedProcurement().slice(0,3).forEach((x,i)=>rows.push([`추천 ${i+1}`,x.m.name,`점수 ${x.score}`,`${x.arr.c}×${x.arr.r}`,`${x.q.w.toFixed(2)}×${x.q.h.toFixed(2)}m`,x.q.totalIncVat,x.reasons.slice(0,4).join(', ')]));
-  return rows;
+function ensureDoc(){
+  let doc=byId('ezv60ProposalPrintDoc');
+  if(!doc){
+    doc=document.createElement('div');
+    doc.id='ezv60ProposalPrintDoc';
+    document.body.appendChild(doc);
+  }
+  return doc;
 }
-function exportXlsx(){
-  const customer=val('customer','고객사').replace(/[\\/:*?"<>|]/g,'_');
-  const data=workbookBytes(xlsxRows());
-  const blob=new Blob([data],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);
-  a.download=`LED전광판_VAT포함_견적서_${customer}.xlsx`;
-  a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-  if(typeof toast==='function') toast('문제 없이 열리는 XLSX 견적서를 생성했습니다.');
+function refreshProposalUi(){
+  const q=quote();
+  const modal=byId('proposalModal');
+  const ta=byId('proposalText');
+  if(modal) modal.classList.add('ezv60-proposal-ready');
+  if(ta && (!ta.value || ta.value.length<30 || modal?.classList.contains('active'))) ta.value=proposalText(q);
 }
-function stableButtons(){
-  document.querySelectorAll('button').forEach(btn=>{
-    const t=(btn.textContent||'').trim();
-    if(t.includes('견적서 Excel')||t.includes('XLSX')){
-      btn.textContent='견적서 XLSX 출력';
-      btn.onclick=exportXlsx;
-    }
-  });
+function openProposalModalFixed(){
+  const q=quote();
+  const modal=byId('proposalModal');
+  const ta=byId('proposalText');
+  if(ta) ta.value=proposalText(q);
+  if(modal){
+    modal.classList.add('ezv60-proposal-ready');
+    modal.classList.add('active');
+  }
+}
+function printProposalOnly(){
+  const q=quote();
+  ensureDoc().innerHTML=docHtml(q);
+  document.body.classList.add('ezv60-print-proposal-mode');
+  setTimeout(function(){window.print()},100);
+}
+function afterPrint(){
+  document.body.classList.remove('ezv60-print-proposal-mode');
+}
+function copyProposalFixed(){
+  const txt=byId('proposalText')?.value || proposalText(quote());
+  if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>toast('제안문 복사 완료'));
+  else prompt('제안문',txt);
+}
+function headerFullPrint(){
+  /* 메인 우상단 출력/PDF는 이전 버전처럼 전체 내용 출력 유지 */
+  document.body.classList.remove('ezv60-print-proposal-mode');
+  const modal=byId('proposalModal');
+  if(modal) modal.classList.remove('active');
+  if(typeof window.updatePrintSummary==='function') try{window.updatePrintSummary()}catch(e){}
+  setTimeout(function(){window.print()},80);
+}
+function rewire(){
+  const header=document.querySelector('header .row');
+  if(header){
+    header.querySelectorAll('button').forEach(function(btn){
+      const t=(btn.textContent||'').trim();
+      if(t==='출력/PDF' || t.includes('출력/PDF')) btn.onclick=headerFullPrint;
+    });
+  }
+  const quoteBtn=Array.from(document.querySelectorAll('button')).find(b=>(b.textContent||'').trim()==='고객 제안문');
+  if(quoteBtn) quoteBtn.onclick=openProposalModalFixed;
+  const proposalModal=byId('proposalModal');
+  if(proposalModal){
+    proposalModal.classList.add('ezv60-proposal-ready');
+    proposalModal.querySelectorAll('button').forEach(function(btn){
+      const t=(btn.textContent||'').trim();
+      if(t.includes('제안문 복사')) btn.onclick=copyProposalFixed;
+      if(t.includes('출력/PDF')) btn.onclick=printProposalOnly;
+    });
+  }
+}
+function updateConsistency(){
+  const q=quote();
+  if(byId('rPrice')) byId('rPrice').innerHTML=`<b>${won(q.total)} <span class="badge">부가세 포함</span></b><br>${q.items.map(it=>`<span class="badge">${esc(it.name)} ${won(it.amount)}</span>`).join('')}`;
+  if(byId('rController')) byId('rController').textContent=`${q.controller.name||'-'} / 필요 ${q.ports} Port`;
 }
 function patchGlobals(){
-  window.ezv56PickProcurement=function(i){
-    const found=rankedProcurement().find(x=>x.i===Number(i));
-    pickRecommendation(found||rankedProcurement()[0],false);
-  };
-  window.ezv56RankProcurement=rankedProcurement;
-  window.ezv56ExportXlsx=exportXlsx;
-  window.ezv56BuildXlsxBytes=function(){return workbookBytes(xlsxRows())};
-  window.ezv47ExportQuoteXls=exportXlsx;
-  window.ezv53ExportXls=exportXlsx;
-  window.ezv52ExportXls=exportXlsx;
-  window.exportQuoteXls=exportXlsx;
-  window.renderCompare=renderProcurementCompare;
-  window.autoRecommend=autoRecommendV56;
-  const oldShow=window.showPanel;
-  if(typeof oldShow==='function' && !oldShow.__ezv56Patched){
-    window.showPanel=function(id,btn){const r=oldShow.apply(this,arguments); if(id==='panelCompare') setTimeout(renderProcurementCompare,0); return r;};
-    window.showPanel.__ezv56Patched=true;
+  window.openProposalModal=openProposalModalFixed;
+  window.copyProposal=copyProposalFixed;
+  window.ezv60PrintProposalOnly=printProposalOnly;
+  window.ezv60HeaderFullPrint=headerFullPrint;
+  window.addEventListener('afterprint',afterPrint);
+  const oldCalc=window.calculate;
+  if(typeof oldCalc==='function' && !oldCalc.__v60){
+    const fn=function(){
+      const r=oldCalc.apply(this,arguments);
+      setTimeout(function(){updateConsistency();refreshProposalUi();rewire();},0);
+      return r;
+    };
+    fn.__v60=true;
+    window.calculate=fn;
   }
-}
-function refresh(){
-  updateKpis();
-  renderRecommendationPanel();
-  renderProcurementCompare();
-  stableButtons();
-}
-function guard(){
-  if(v56Guard) clearInterval(v56Guard);
-  let n=0;
-  v56Guard=setInterval(()=>{refresh();n++;if(n>10){clearInterval(v56Guard);v56Guard=null}},700);
+  const oldAuto=window.autoRecommend;
+  if(typeof oldAuto==='function' && !oldAuto.__v60){
+    const fn=function(){
+      const r=oldAuto.apply(this,arguments);
+      setTimeout(function(){updateConsistency();refreshProposalUi();rewire();},0);
+      return r;
+    };
+    fn.__v60=true;
+    window.autoRecommend=fn;
+  }
 }
 function boot(){
   patchGlobals();
-  autoRecommendV56();
-  refresh();
-  setTimeout(refresh,500);
-  setTimeout(refresh,1800);
-  guard();
-  console.info(V56_ID,'loaded');
+  setTimeout(function(){updateConsistency();refreshProposalUi();rewire();},250);
+  setTimeout(function(){updateConsistency();refreshProposalUi();rewire();},1200);
+  setTimeout(function(){updateConsistency();refreshProposalUi();rewire();},2500);
+  console.info(V60_ID,'loaded: proposal modal print fixed, header full print preserved');
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
+})();
+</script>
+
+
+<!-- ezledview v61 Mobile Responsive Optimized Stable Patch -->
+<style id="ezv61-mobile-responsive-style">
+/* v61: 모바일 최적화 반응형. 기존 기능 유지 + 스마트폰/태블릿 사용성 개선 */
+html,body{overflow-x:hidden}
+img,canvas,svg,iframe{max-width:100%}
+table{max-width:100%}
+@media(max-width:1280px){
+  header{gap:12px !important}
+  header .row{flex-wrap:wrap !important}
+}
+@media(max-width:980px){
+  .layout{grid-template-columns:1fr !important}
+  aside,.panel{min-width:0 !important}
+  header{padding:14px !important}
+  header .logo{width:100% !important}
+  header .row{flex:1 1 100% !important}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  .grid3{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+}
+@media(max-width:760px){
+  body{
+    padding-bottom:82px !important;
+    -webkit-text-size-adjust:100%;
+  }
+  header{
+    position:sticky !important;
+    top:0;
+    z-index:2000;
+    margin:0 !important;
+    border-radius:0 0 18px 18px !important;
+  }
+  header .logo{
+    font-size:18px !important;
+    line-height:1.35 !important;
+  }
+  header .logo small{
+    display:block !important;
+    margin-top:6px !important;
+    font-size:11px !important;
+    line-height:1.45 !important;
+  }
+  header .row{
+    display:grid !important;
+    grid-template-columns:1fr 1fr !important;
+    gap:8px !important;
+    width:100% !important;
+  }
+  header .row button,
+  header .row input[type=file] + button{
+    min-height:44px !important;
+    font-size:14px !important;
+  }
+  main{
+    padding:10px !important;
+  }
+  .tabs{
+    position:sticky !important;
+    top:126px !important;
+    z-index:1500;
+    background:rgba(2,6,23,.88) !important;
+    backdrop-filter:blur(10px);
+    padding:8px !important;
+    margin-bottom:10px !important;
+    border:1px solid rgba(148,163,184,.16);
+    border-radius:16px !important;
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:8px !important;
+  }
+  .tab{
+    min-width:0 !important;
+    width:100% !important;
+    font-size:14px !important;
+    min-height:42px !important;
+    padding:10px 8px !important;
+  }
+  .card{
+    padding:12px !important;
+    border-radius:16px !important;
+  }
+  .card h2{
+    font-size:15px !important;
+    margin-bottom:10px !important;
+  }
+  label{
+    font-size:12px !important;
+    margin-bottom:4px !important;
+  }
+  input,select,textarea,button{
+    font-size:16px !important; /* iOS zoom 방지 */
+  }
+  input,select,textarea{
+    min-height:44px !important;
+    padding:11px 12px !important;
+    border-radius:12px !important;
+  }
+  textarea{
+    min-height:110px !important;
+  }
+  .grid2,.grid3,.grid4{
+    grid-template-columns:1fr !important;
+    gap:10px !important;
+  }
+  .row{
+    flex-direction:column !important;
+    align-items:stretch !important;
+    gap:8px !important;
+  }
+  .row > *{
+    width:100% !important;
+  }
+  .badge{
+    display:inline-flex !important;
+    align-items:center !important;
+    min-height:28px;
+    white-space:normal !important;
+  }
+  .panel{
+    min-width:0 !important;
+  }
+  .panel .card,
+  aside .card{
+    overflow:hidden;
+  }
+  .panel .card table,
+  .card table,
+  .ezv60-table,.ezv59-table{
+    display:block !important;
+    overflow-x:auto !important;
+    -webkit-overflow-scrolling:touch;
+    white-space:nowrap;
+  }
+  .panel .card table tbody,
+  .panel .card table thead,
+  .card table tbody,
+  .card table thead{
+    white-space:nowrap;
+  }
+  #screenPreview,
+  .v48-install-wall,
+  .v49-grade-board,
+  .ezv59-preview,
+  .ezv60-preview{
+    min-height:240px !important;
+  }
+  #proposalModal .modalBox,
+  #dbModal .modalBox,
+  #savedModal .modalBox{
+    width:100vw !important;
+    max-width:none !important;
+    height:100vh !important;
+    max-height:none !important;
+    border-radius:0 !important;
+    margin:0 !important;
+  }
+  #proposalModal textarea#proposalText{
+    min-height:54vh !important;
+  }
+}
+@media(max-width:560px){
+  body{padding-bottom:88px !important}
+  header{
+    padding:12px 10px !important;
+  }
+  header .row{
+    grid-template-columns:1fr 1fr !important;
+  }
+  .tabs{
+    top:146px !important;
+    grid-template-columns:1fr 1fr !important;
+  }
+  .tab{
+    font-size:13px !important;
+    min-height:40px !important;
+  }
+  .card{
+    padding:10px !important;
+  }
+  .card h2{
+    font-size:14px !important;
+  }
+  .ezv61-mobile-dock{
+    grid-template-columns:repeat(5,1fr) !important;
+  }
+}
+#ezv61MobileDock{
+  display:none;
+}
+#ezv61MobileSummary{
+  display:none;
+}
+@media(max-width:760px){
+  #ezv61MobileSummary{
+    display:flex !important;
+    position:sticky;
+    top:82px;
+    z-index:1450;
+    gap:8px;
+    align-items:center;
+    justify-content:space-between;
+    padding:8px 10px;
+    margin:8px 10px 8px;
+    background:rgba(15,23,42,.92);
+    border:1px solid rgba(56,189,248,.24);
+    border-radius:14px;
+    backdrop-filter:blur(10px);
+  }
+  #ezv61MobileSummary .sum-main{
+    min-width:0;
+    flex:1 1 auto;
+  }
+  #ezv61MobileSummary .sum-main b{
+    display:block;
+    font-size:13px;
+    color:#f8fafc;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  #ezv61MobileSummary .sum-main span{
+    display:block;
+    font-size:11px;
+    color:#94a3b8;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  #ezv61MobileSummary .sum-actions{
+    display:flex;
+    gap:6px;
+  }
+  #ezv61MobileSummary button{
+    min-width:auto !important;
+    width:auto !important;
+    padding:9px 10px !important;
+    min-height:38px !important;
+    font-size:12px !important;
+  }
+  #ezv61MobileDock{
+    display:grid !important;
+    position:fixed;
+    left:0;right:0;bottom:0;
+    z-index:2100;
+    grid-template-columns:repeat(5,1fr);
+    gap:1px;
+    padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));
+    background:rgba(2,6,23,.96);
+    border-top:1px solid rgba(148,163,184,.20);
+    backdrop-filter:blur(12px);
+  }
+  #ezv61MobileDock button{
+    border-radius:12px !important;
+    min-height:50px !important;
+    padding:6px 4px !important;
+    font-size:11px !important;
+    line-height:1.2 !important;
+    color:#cbd5e1 !important;
+    background:#0f172a !important;
+    border:1px solid rgba(148,163,184,.16) !important;
+  }
+  #ezv61MobileDock button.active{
+    background:linear-gradient(180deg,#2563eb,#1d4ed8) !important;
+    color:white !important;
+    border-color:#60a5fa !important;
+  }
+}
+@media print{
+  #ezv61MobileDock,#ezv61MobileSummary{display:none !important}
+}
+</style>
+
+<script id="ezv61-mobile-responsive-stable">
+(function(){
+'use strict';
+const V61_ID='ezv61-mobile-responsive-stable';
+function byId(id){return document.getElementById(id)}
+function isMobile(){return window.innerWidth<=760}
+function getActivePanel(){
+  const p=document.querySelector('.panel.active');
+  return p ? p.id : 'panelQuote';
+}
+function getSummary(){
+  const model=(byId('rModel')?.textContent||'모델 미선택').trim();
+  const price=(byId('rPrice')?.innerText||'산출 전').replace(/\s+/g,' ').trim();
+  const ctrl=(byId('rController')?.textContent||'컨트롤러 미산출').trim();
+  return {model,price,ctrl};
+}
+function ensureMobileUi(){
+  if(!byId('ezv61MobileSummary')){
+    const s=document.createElement('div');
+    s.id='ezv61MobileSummary';
+    s.className='noPrint';
+    s.innerHTML=`<div class="sum-main"><b id="ezv61SumModel">모델 미선택</b><span id="ezv61SumPrice">산출 전</span></div>
+      <div class="sum-actions">
+        <button class="secondary" onclick="ezv61MobileCalc()">계산</button>
+        <button class="yellow" onclick="ezv61MobilePrint()">출력</button>
+      </div>`;
+    const main=document.querySelector('main');
+    if(main) main.parentNode.insertBefore(s, main);
+  }
+  if(!byId('ezv61MobileDock')){
+    const d=document.createElement('div');
+    d.id='ezv61MobileDock';
+    d.className='ezv61-mobile-dock noPrint';
+    d.innerHTML=`<button data-panel="panelQuote">상담·견적</button>
+      <button data-panel="panelCompare">등급 비교</button>
+      <button data-panel="panelSales">영업 도구</button>
+      <button data-panel="panelSaved">저장 상담</button>
+      <button data-action="print">출력/PDF</button>`;
+    document.body.appendChild(d);
+    d.querySelectorAll('button[data-panel]').forEach(btn=>{
+      btn.onclick=function(){
+        const panel=this.getAttribute('data-panel');
+        const topTab=Array.from(document.querySelectorAll('.tabs .tab')).find(t=>((t.textContent||'').includes('상담')&&panel==='panelQuote')||((t.textContent||'').includes('등급')&&panel==='panelCompare')||((t.textContent||'').includes('영업')&&panel==='panelSales')||((t.textContent||'').includes('저장')&&panel==='panelSaved'));
+        if(typeof window.showPanel==='function') window.showPanel(panel, topTab || null);
+        updateDock();
+        window.scrollTo({top:0,behavior:'smooth'});
+      };
+    });
+    const p=d.querySelector('button[data-action="print"]');
+    if(p) p.onclick=function(){ ezv61MobilePrint(); };
+  }
+}
+function updateDock(){
+  const active=getActivePanel();
+  const sum=getSummary();
+  const m=byId('ezv61SumModel'), p=byId('ezv61SumPrice');
+  if(m) m.textContent=sum.model || '모델 미선택';
+  if(p) p.textContent=sum.price || sum.ctrl || '산출 전';
+  const dock=byId('ezv61MobileDock');
+  if(dock){
+    dock.querySelectorAll('button[data-panel]').forEach(btn=>{
+      btn.classList.toggle('active', btn.getAttribute('data-panel')===active);
+    });
+  }
+}
+function mobileCalc(){
+  try{
+    if(typeof window.calculate==='function') window.calculate();
+    else if(typeof window.autoRecommend==='function') window.autoRecommend();
+  }catch(e){}
+  setTimeout(updateDock,150);
+}
+function mobilePrint(){
+  try{
+    if(typeof window.ezv60HeaderFullPrint==='function') return window.ezv60HeaderFullPrint();
+    const headerBtn=Array.from(document.querySelectorAll('header button')).find(b=>(b.textContent||'').includes('출력/PDF'));
+    if(headerBtn) return headerBtn.click();
+    window.print();
+  }catch(e){
+    window.print();
+  }
+}
+function patchShowPanel(){
+  const old=window.showPanel;
+  if(typeof old==='function' && !old.__v61){
+    const fn=function(){
+      const r=old.apply(this,arguments);
+      setTimeout(updateDock,40);
+      return r;
+    };
+    fn.__v61=true;
+    window.showPanel=fn;
+  }
+}
+function boot(){
+  ensureMobileUi();
+  patchShowPanel();
+  window.ezv61MobileCalc=mobileCalc;
+  window.ezv61MobilePrint=mobilePrint;
+  setTimeout(updateDock,150);
+  setTimeout(updateDock,800);
+  window.addEventListener('resize', updateDock);
+  document.addEventListener('click', function(e){
+    const btn=e.target.closest('button');
+    if(btn) setTimeout(updateDock,80);
+  }, true);
+  console.info(V61_ID,'loaded');
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();
